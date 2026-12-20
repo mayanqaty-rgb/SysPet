@@ -1,0 +1,13 @@
+# Old Senses data
+collector/data/senses_old.csv
+collector/data/senses_before_mood.csv
+
+# Backup scripts
+collector/senses_backup.sh
+
+# Runtime logs
+collector/data/alerts.log
+
+# Temporary files
+*.tmp
+*~
