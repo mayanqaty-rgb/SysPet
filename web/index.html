@@ -359,7 +359,7 @@ footer {
 
             <div class="pet-placeholder">
                 <div class="emoji" id="petEmoji">😊</div>
-                <p>Your human character will appear here.</p>
+                <p>The pet's face follows your system's mood.</p>
             </div>
 
             <div class="current-mood">
@@ -499,12 +499,12 @@ footer {
                     ● Senses: Connecting...
                 </div>
 
-                <div class="pending">
-                    ● Brain: Pending integration.
+                <div id="brainConnection" class="pending">
+                    ● Brain: Waiting...
                 </div>
 
-                <div class="pending">
-                    ● Guard Dog: Pending integration.
+                <div id="guardConnection" class="pending">
+                    ● Guard Dog: Waiting...
                 </div>
 
                 <div id="apiConnection" class="pending">
@@ -659,6 +659,24 @@ function formatBytes(bytes) {
     return (value / (1024 * 1024 * 1024)).toFixed(2) + " GB";
 }
 
+function setParts(data) {
+
+    const brain = document.getElementById("brainConnection");
+    const guard = document.getElementById("guardConnection");
+
+    if (brain) {
+        const worried = data.brain_status === "worried";
+        brain.textContent = worried ? "● Brain: Warning" : "● Brain: OK";
+        brain.className = worried ? "pending" : "connected";
+    }
+
+    if (guard) {
+        const scared = data.guard_status === "SCARED";
+        guard.textContent = scared ? "● Guard Dog: Alert" : "● Guard Dog: Calm";
+        guard.className = scared ? "disconnected" : "connected";
+    }
+}
+
 function setConnection(online) {
 
     const status = document.getElementById("connectionStatus");
@@ -799,19 +817,20 @@ async function updateDashboard() {
 
         // Normal from Senses is displayed as Happy.
         // The other three Senses moods are passed through directly.
-        const sensesMood = data.senses_mood;
-
-        const liveMood =
-            ["Tired", "Hungry", "Feverish"].includes(sensesMood)
-                ? sensesMood
-                : "Happy";
+        const liveMood = data.current_mood || "Happy";
 
         // Don't overwrite a manually selected preview mood.
         if (!previewMode) {
             displayMood(liveMood);
+
+            if (data.mood_reason) {
+                document.getElementById("moodDescription").textContent =
+                    data.mood_reason;
+            }
         }
 
         setConnection(true);
+        setParts(data);
 
     } catch (error) {
 

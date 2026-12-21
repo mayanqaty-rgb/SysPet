@@ -11,3 +11,4 @@ collector/data/alerts.log
 # Temporary files
 *.tmp
 *~
+state/
