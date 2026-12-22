@@ -34,7 +34,7 @@ Happy as well.
 reads all three and picks the mood, and `api.php` sends the mood and the reason
 to the page. `bash health.sh` prints the whole chain.
 
-**Screenshot.** [FILL: file name, for example `1-three-moods-missing.png`]
+Screenshot. 1-three-moods-missing.jpg
 
 ## 2. The Brain never had anything to read
 
@@ -57,7 +57,7 @@ column it read holds a word, not a number.
 column, ignores a trend smaller than 10 points as noise, and writes
 `state/brain.txt`.
 
-**Screenshot.** [FILL: file name]
+**Screenshot.** brain-worried-over-limit.jpg
 
 ## 3. The pet went Scared the first time we started the Guard Dog
 
@@ -80,4 +80,4 @@ checksums of the watched source files. `start.sh` takes the baseline after the
 web server is up, so its own port counts as normal, and a changed source file
 still raises Scared on purpose.
 
-**Screenshot.** [FILL: file name]
+**Screenshot.** scared-on-first-run.jpg

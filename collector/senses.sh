@@ -307,7 +307,7 @@ while true; do
     PROCESS_COUNT=$(ps -e --no-headers | wc -l)
 
     HIGH_CPU_PROCESSES=$(ps -eo pcpu= |
-        awk '$1 >= 50 {count++} END {print count+0}')
+        awk '$1 >= 10 {count++} END {print count+0}')
 
     ZOMBIE_COUNT=$(ps -eo stat= |
         awk '$1 ~ /^Z/ {count++} END {print count+0}')

@@ -106,27 +106,6 @@ $data['mood_history'] = array_reverse(
     array_slice($moodHistory, -10)
 );
 
-// Live status of the other three parts, written by brain.sh, guard.sh and mood.sh.
-$statusFile = __DIR__ . '/../state/status.json';
-if (is_readable($statusFile)) {
-    $status = json_decode(file_get_contents($statusFile), true);
-    if (is_array($status)) {
-        $data = array_merge($data, $status);
-    }
-}
-
-// The mood changes the Face recorded, newest first.
-$historyFile = __DIR__ . '/../state/mood-history.csv';
-if (is_readable($historyFile)) {
-    $changes = [];
-    foreach (file($historyFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        $parts = explode(',', $line, 2);
-        if (count($parts) === 2) {
-            $changes[] = ['timestamp' => $parts[0], 'mood' => $parts[1]];
-        }
-    }
-    $data['mood_history'] = array_reverse(array_slice($changes, -10));
-}
 $data['success'] = true;
 
 echo json_encode($data, JSON_PRETTY_PRINT);
