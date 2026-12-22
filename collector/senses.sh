@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# ==========================================================
+# SysPet - Advanced Senses Component
+# Native Kali Linux System Monitor
+# No Docker Required
+# ==========================================================
+
 # -------------------- BASIC SETTINGS ----------------------
 
 INTERVAL=${1:-5}
