@@ -212,6 +212,52 @@
     ['connSenses', 'connBrain', 'connGuard'].forEach(function (id) { dot(id, null); });
   }
 
+  // Manual mood preview: pick a mood by hand, then go back to the live mood.
+  var MANUAL = null;
+  var MOOD_NAMES = ['Happy', 'Tired', 'Hungry', 'Feverish', 'Scared', 'Worried', 'Sleeping'];
+
+  function showManual(name) {
+    var key = name.toLowerCase();
+    txt('mood', name);
+    txt('moodReason', 'Manual preview. Press Automatic to go back to the live mood.');
+    var msg = $('petMsg');
+    if (msg) { msg.textContent = MOOD_LINE[key] ? '\u201C' + MOOD_LINE[key] + '\u201D' : ''; }
+    var face = $('petFace');
+    if (face) { face.src = 'assets/fatosa-' + key + '.webp'; face.alt = 'Youssef, ' + key; }
+    var glow = $('petGlow');
+    if (glow && MOOD_COLOR[key]) { glow.style.setProperty('--glow', 'var(' + MOOD_COLOR[key] + ')'); }
+    var src = $('moodSource');
+    if (src) { src.textContent = 'Manual preview \u00b7 press Automatic for the live mood'; }
+  }
+
+  function buildMoodPicker() {
+    if ($('moodPicker') || !$('petMsg')) { return; }
+    var host = document.createElement('div');
+    host.id = 'moodPicker';
+    host.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:14px';
+    MOOD_NAMES.forEach(function (name) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name;
+      b.style.cssText = 'font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer';
+      b.addEventListener('click', function () { MANUAL = name; showManual(name); });
+      host.appendChild(b);
+    });
+    var auto = document.createElement('button');
+    auto.type = 'button';
+    auto.textContent = 'Automatic';
+    auto.style.cssText = 'font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #e0663c;background:#e0663c;color:#120f0c;cursor:pointer;font-weight:600';
+    auto.addEventListener('click', function () {
+      MANUAL = null;
+      var src = $('moodSource');
+      if (src) { src.textContent = 'Current mood \u00b7 state/status.json'; }
+      tick();
+    });
+    host.appendChild(auto);
+    var anchor = $('petMsg');
+    anchor.parentNode.insertBefore(host, anchor.nextSibling);
+  }
+
   function apply(d) {
     var meta = d.meta || {}, lim = meta.limits || {}, files = meta.files || {};
     var mood = d.current_mood || d.senses_mood || null;
@@ -224,6 +270,8 @@
     if (face && meta.mood_face) { face.src = meta.mood_face; face.alt = 'Youssef, ' + key; }
     var glow = $('petGlow');
     if (glow && MOOD_COLOR[key]) { glow.style.setProperty('--glow', 'var(' + MOOD_COLOR[key] + ')'); }
+    buildMoodPicker();
+    if (MANUAL) { showManual(MANUAL); }
 
     var status = d.brain_status || null;
     var pill = $('brainPill');
