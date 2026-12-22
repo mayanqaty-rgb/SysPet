@@ -44,14 +44,14 @@ BRAIN_REASON="$(grep -m1 '^REASON=' "$STATE/brain.txt" 2>/dev/null | cut -d= -f2
 # Sleeping: the last 18 readings all under 15% CPU and spanning at least 3 minutes.
 SLEEPING=no
 if [ -s "$CSV" ]; then
-    LAST18="$(tail -n 18 "$CSV")"
-    ROWS="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20' | wc -l)"
-    MAXCPU="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20 && $4+0>m {m=$4+0} END {printf "%.2f", m+0}')"
-    T1="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20 {print $1; exit}')"
-    T2="$(printf '%s\n' "$LAST18" | tail -n 1 | awk -F, '{print $1}')"
+    LAST40="$(tail -n 40 "$CSV")"
+    ROWS="$(printf '%s\n' "$LAST40" | awk -F, 'NF>=20' | wc -l)"
+    MAXCPU="$(printf '%s\n' "$LAST40" | awk -F, 'NF>=20 && $4+0>m {m=$4+0} END {printf "%.2f", m+0}')"
+    T1="$(printf '%s\n' "$LAST40" | awk -F, 'NF>=20 {print $1; exit}')"
+    T2="$(printf '%s\n' "$LAST40" | tail -n 1 | awk -F, '{print $1}')"
     S1="$(date -d "$T1" +%s 2>/dev/null)"
     S2="$(date -d "$T2" +%s 2>/dev/null)"
-    if [ "$ROWS" -ge 18 ] && [ -n "$S1" ] && [ -n "$S2" ] && [ $((S2 - S1)) -ge 180 ] \
+    if [ "$ROWS" -ge 40 ] && [ -n "$S1" ] && [ -n "$S2" ] && [ $((S2 - S1)) -ge 180 ] \
         && awk -v m="$MAXCPU" 'BEGIN {exit !(m < 15)}'; then
         SLEEPING=yes
     fi
@@ -66,7 +66,7 @@ REASON="Every metric is below its warning level."
 if [ "$GUARD" = "SCARED" ]; then
     MOOD="Scared"
     REASON="The Guard Dog saw a security event."
-elif [ "$BRAIN_STATUS" = "worried" ]; then
+elif [ "$BRAIN_STATUS" = "worried" ] && awk -v c="$CPU" -v l="$CPU_LIMIT" 'BEGIN {exit !(c+0 < l)}'; then
     MOOD="Worried"
     REASON="$BRAIN_REASON"
 elif [ "$SLEEPING" = "yes" ]; then
