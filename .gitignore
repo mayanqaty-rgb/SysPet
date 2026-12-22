@@ -12,3 +12,6 @@ collector/data/alerts.log
 *.tmp
 *~
 state/
+collector/data/senses.csv
+web/design/.guard-cache.json
+collector/data/guard_status.txt

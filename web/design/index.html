@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Welcome</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen no-sidebar">
+<div class="wtop">
+  <div class="brandblock"><div class="brand-name">SysPet</div>
+    <div class="brand-sub">Your system companion</div></div>
+  <div class="wtop-right">
+    <div class="mode-indicator"><span class="dot"></span>system interface</div>
+    <a class="btn on" href="dashboard.html">Enter SysPet &nbsp;&rarr;</a>
+  </div>
+</div>
+<div class="wbody">
+  <div class="well">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="wglow"></div>
+    <img class="float" id="heroFace" src="assets/fatosa-happy.webp" alt="Youssef, the SysPet companion">
+    <div class="plate"><span class="dot"></span><div><b>YOUSSEF</b><small>Your digital companion</small></div></div>
+  </div>
+  <div class="wcopy">
+    <p class="k">Welcome to SysPet</p>
+    <h1>Your computer<br>has <em>feelings.</em></h1>
+    <p class="wdesc">Meet Youssef. Your personal system companion: it watches this machine, shows how
+      it is doing as a mood, and warns you before a number turns bad.</p>
+    <div class="ready" id="readyBox"><span class="dot" id="readyDot"></span><span id="readyText">Youssef is ready</span></div>
+    <div class="crew"><p class="k">Made by</p>
+      <div class="names"><span>Mayan Ismail</span><span>Yassin Hazem</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="strip4">
+  <div class="cell"><p class="k">The senses</p><div class="v">cpu &middot; memory &middot; disk</div></div>
+  <div class="cell"><p class="k">The brain</p><div class="v">30 minutes ahead</div></div>
+  <div class="cell"><p class="k">The guard dog</p><div class="v">four checks</div></div>
+  <div class="cell"><p class="k">The face</p><div class="v">seven moods</div></div>
+</div>
+<footer class="footer"><span>SysPet &copy; 2026</span><span>Your System, Your Companion.</span>
+  <span>Powered by Youssef</span></footer>
+</div>
+
+<script>
+/* The welcome screen follows the live mood, from web/design/api.php. */
+(function () {
+  var REFRESH = 5000;
+  function $(id) { return document.getElementById(id); }
+  function tick() {
+    fetch('api.php?action=live&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var ready = $('readyText'), dot = $('readyDot'), face = $('heroFace');
+        if (!d || d.success === false) {
+          if (ready) { ready.textContent = 'Youssef is waiting for the senses'; }
+          if (dot) { dot.style.background = 'var(--dim)'; dot.style.boxShadow = 'none'; }
+          return;
+        }
+        var mood = d.current_mood || d.senses_mood || null;
+        var meta = d.meta || {};
+        if (face && meta.mood_face) { face.src = meta.mood_face; face.alt = 'Youssef, ' + String(mood).toLowerCase(); }
+        if (ready) { ready.textContent = 'Youssef is ready \u00b7 ' + mood; }
+        if (dot) { dot.style.background = 'var(--ok)'; dot.style.boxShadow = '0 0 8px rgba(143,179,122,.55)'; }
+      })
+      .catch(function () {
+        var ready = $('readyText');
+        if (ready) { ready.textContent = 'Youssef is waiting for the senses'; }
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

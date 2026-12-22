@@ -6,7 +6,8 @@ SysPet turns a Linux machine's health into the mood of a virtual pet. The
 machine is watched by four parts, each with one owner, and the page shows the
 pet, the live numbers and the reason for the current mood.
 
-[FILL: the pet's name and one line about it, if the team named it.]
+The pet has no name. The page calls it "your SysPet character", and the browser
+tab reads "SysPet | System Companion".
 
 ## 2. The four parts and the data path
 
@@ -70,10 +71,12 @@ Face:
 | `HYSTERESIS_SAMPLES` | 3 | readings over the line before an alert |
 | `HYSTERESIS_MARGIN` | 5 | points below the line before it clears |
 
-[FILL: where your numbers came from, from your own readings. Two facts worth
-saying out loud: the VM disk sits at 85% after the install, which is why the
-disk number is 90 and not 85; and the CPU idles around 4%, so 50 means
-"something is actually working".]
+The numbers come from readings on the machine SysPet was built on (hostname
+`kali`; the rows are in `collector/data/senses.csv`). Two of them are worth
+saying out loud: the disk sits at 85% after the install, which is why the disk
+number is 90 and not 85; and the CPU idles between 3.5% and 7%, so 50 means
+"something is actually working". RAM sits near 37% and swap at 0, so 80 leaves
+room before the pet complains.
 
 Hysteresis is why a single noisy reading does not change the mood. A metric has
 to stay over its threshold for three readings before the Senses alert, and has

@@ -103,9 +103,11 @@ all three follow.
     HYSTERESIS_SAMPLES=3
     HYSTERESIS_MARGIN=5
 
-[FILL: one or two lines on where these numbers came from, from your own
-readings. The disk number is 90 because the VM sits at 85% after the install, so
-85 would leave the pet Hungry all the time.]
+The numbers come from readings on the machine SysPet was built on (hostname
+`kali`; the rows are in `collector/data/senses.csv`). The disk sits at 85% after
+the install, so the disk number is 90 and not 85; the CPU idles between 3.5% and
+7%, so 50 means the machine is actually working; RAM sits near 37% and swap at
+0, so 80 leaves room before the pet complains.
 
 ## 5. Files the system writes
 

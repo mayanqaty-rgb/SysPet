@@ -1,0 +1,1929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SysPet | System Intelligence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080c18;
+    --panel: #10182a;
+    --panel2: #151f34;
+    --panel3: #1b2941;
+    --cyan: #00d4ff;
+    --pink: #ff36c5;
+    --purple: #9870ff;
+    --green: #42e6a4;
+    --orange: #ffb454;
+    --red: #ff5d75;
+    --text: #f3f6ff;
+    --muted: #8996b0;
+    --border: rgba(0,212,255,.15);
+    --shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 80% 0%, rgba(0,212,255,.07), transparent 30%),
+        radial-gradient(circle at 20% 100%, rgba(255,54,197,.06), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+button { font-family: inherit; }
+
+.app { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(10,16,30,.96);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 8px 12px 30px;
+}
+
+.logo span { color: var(--cyan); }
+
+.logo small {
+    display: block;
+    color: var(--muted);
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.nav-label {
+    color: #64718b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    border: 1px solid transparent;
+    color: var(--muted);
+    background: transparent;
+    padding: 12px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: .2s;
+}
+
+.nav-item:hover {
+    background: rgba(0,212,255,.06);
+    color: var(--text);
+}
+
+.nav-item.active {
+    color: var(--cyan);
+    background: linear-gradient(90deg,rgba(0,212,255,.13),rgba(0,212,255,.025));
+    border-color: rgba(0,212,255,.2);
+    box-shadow: inset 3px 0 var(--cyan);
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px 5px;
+}
+
+.connection-mini {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 11px;
+}
+
+.connection-mini strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 7px;
+    background: var(--green);
+    box-shadow: 0 0 9px currentColor;
+}
+
+.dot.off { background: var(--red); }
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 25px 32px 50px;
+    max-width: 1800px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong { color: var(--text); }
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.live-pill {
+    border: 1px solid rgba(66,230,164,.25);
+    background: rgba(66,230,164,.07);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.live-pill.paused {
+    color: var(--orange);
+    border-color: rgba(255,180,84,.3);
+    background: rgba(255,180,84,.07);
+}
+
+.refresh-btn, .action-btn {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--cyan);
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.refresh-btn:hover, .action-btn:hover {
+    background: rgba(0,212,255,.1);
+    border-color: var(--cyan);
+}
+
+.page { display: none; animation: appear .35s ease; }
+.page.active { display: block; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(21px, 3vw, 29px);
+    margin: 0 0 7px;
+    letter-spacing: .5px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.grid-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+.card {
+    background: linear-gradient(145deg,rgba(21,31,52,.96),rgba(13,21,37,.96));
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 19px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card-title {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 13px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.metric-sub {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.progress {
+    height: 6px;
+    background: #26334b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    width: 0%;
+    transition: width .5s;
+    background: linear-gradient(90deg,var(--cyan),var(--purple));
+}
+
+.pink-bar span { background: linear-gradient(90deg,var(--pink),var(--purple)); }
+.green-bar span { background: linear-gradient(90deg,var(--green),var(--cyan)); }
+.orange-bar span { background: linear-gradient(90deg,var(--orange),var(--red)); }
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    margin: 27px 0 15px;
+}
+
+/* COMMAND CENTER */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr .9fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.welcome-card {
+    min-height: 230px;
+    padding: 27px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(0,212,255,.13),transparent 30%),
+        linear-gradient(130deg,#14243a,#101629);
+    border: 1px solid rgba(0,212,255,.2);
+    border-radius: 19px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card h1 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+.welcome-card h1 span { color: var(--cyan); }
+
+.welcome-card p {
+    color: var(--muted);
+    font-size: 12px;
+    max-width: 440px;
+    line-height: 1.8;
+}
+
+.welcome-status {
+    display: inline-block;
+    margin-top: 12px;
+    border: 1px solid rgba(66,230,164,.3);
+    background: rgba(66,230,164,.08);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+}
+
+.mascot-card {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%,rgba(0,212,255,.13),transparent 55%),var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+}
+
+.mascot {
+    width: 118px;
+    height: 118px;
+    position: relative;
+    border-radius: 36px;
+    background: linear-gradient(145deg,#d9faff,#70cfff 35%,#6b6bff 100%);
+    box-shadow: 0 0 35px rgba(0,212,255,.32), inset -10px -12px 20px rgba(26,40,120,.35), inset 8px 8px 18px rgba(255,255,255,.8);
+    transform-style: preserve-3d;
+    animation: float 3s ease-in-out infinite;
+}
+
+.mascot:before, .mascot:after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg,#a9f4ff,#7378ff);
+    border-radius: 12px;
+    z-index: -1;
+}
+
+.mascot:before { left: 5px; transform: rotate(-24deg); }
+.mascot:after { right: 5px; transform: rotate(24deg); }
+
+.mascot-face {
+    position: absolute;
+    top: 38px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.eye {
+    width: 12px;
+    height: 17px;
+    background: #111c3a;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255,255,255,.6);
+}
+
+.mouth {
+    position: absolute;
+    top: 70px;
+    left: 49px;
+    width: 20px;
+    height: 10px;
+    border-bottom: 3px solid #17264a;
+    border-radius: 50%;
+}
+
+.mascot.sleeping .eye { height: 3px; margin-top: 7px; }
+.mascot.scared { filter: hue-rotate(35deg); }
+.mascot.feverish { filter: hue-rotate(120deg); }
+.mascot.tired { filter: saturate(.7); }
+.mascot.hungry { filter: hue-rotate(-25deg); }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotateY(-7deg); }
+    50% { transform: translateY(-9px) rotateY(7deg); }
+}
+
+.mascot-name {
+    margin-top: 22px;
+    font-family: 'Orbitron',sans-serif;
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+}
+
+.mascot-mood {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.health-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.health-ring {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--cyan) 0deg, var(--cyan) 0deg, #27334a 0deg);
+    flex-shrink: 0;
+    position: relative;
+}
+
+.health-ring:before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    background: var(--panel);
+    border-radius: 50%;
+}
+
+.health-ring strong {
+    position: relative;
+    font-family: 'Orbitron',sans-serif;
+    font-size: 23px;
+}
+
+.health-copy h3 { margin: 0 0 6px; font-size: 13px; }
+.health-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+.info-list { display: grid; gap: 13px; margin-top: 14px; }
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.info-row span:first-child { color: var(--muted); }
+.info-row strong { text-align: right; overflow-wrap: anywhere; }
+
+/* MOOD */
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+}
+
+.mood-btn {
+    padding: 16px 8px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    color: var(--text);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.mood-btn:hover, .mood-btn.selected {
+    border-color: var(--cyan);
+    background: rgba(0,212,255,.1);
+    transform: translateY(-2px);
+}
+
+.mood-btn .emoji { display: block; font-size: 27px; margin-bottom: 8px; }
+.mood-btn strong { font-size: 11px; }
+.mood-btn small { display: block; color: var(--muted); font-size: 9px; margin-top: 5px; }
+
+.explanation {
+    border-left: 3px solid var(--cyan);
+    padding: 14px 16px;
+    background: rgba(0,212,255,.05);
+    border-radius: 0 10px 10px 0;
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.explanation strong { color: var(--text); }
+
+/* OBSERVATORY */
+
+.big-number {
+    font-family: 'Orbitron',sans-serif;
+    font-size: 32px;
+    margin: 14px 0;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 13px 0;
+}
+
+.interface-chip {
+    display: inline-block;
+    border: 1px solid var(--border);
+    background: rgba(0,212,255,.07);
+    color: var(--cyan);
+    border-radius: 7px;
+    padding: 6px 9px;
+    margin: 4px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    font-size: 11px;
+}
+
+.history-icon { font-size: 21px; }
+.history-item small { display: block; color: var(--muted); margin-top: 4px; }
+
+.status-tag {
+    font-size: 9px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: rgba(66,230,164,.1);
+    color: var(--green);
+}
+
+.status-tag.pending {
+    color: var(--orange);
+    background: rgba(255,180,84,.1);
+}
+
+.component {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.component-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(0,212,255,.09);
+    font-size: 19px;
+}
+
+.component-info { flex: 1; }
+.component-info strong { display: block; font-size: 12px; }
+.component-info small { color: var(--muted); font-size: 10px; }
+
+.alert {
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.02);
+    border-radius: 11px;
+    margin: 10px 0;
+    font-size: 11px;
+}
+
+.alert.warning { border-left: 3px solid var(--orange); }
+.alert.danger { border-left: 3px solid var(--red); }
+.alert.good { border-left: 3px solid var(--green); }
+
+.alert small { display: block; color: var(--muted); margin-top: 5px; }
+
+.achievement {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    padding: 17px;
+    border-radius: 13px;
+}
+
+.achievement .emoji { font-size: 25px; }
+.achievement strong { display: block; font-size: 11px; margin: 9px 0 5px; }
+.achievement small { color: var(--muted); font-size: 10px; }
+
+.empty-state {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 14px 0;
+}
+
+.footer-note {
+    color: #68758e;
+    font-size: 10px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.mobile-menu { display: none; }
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .grid-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:760px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 7px;
+    }
+
+    .logo {
+        font-size: 0;
+        padding: 12px 4px 25px;
+        text-align: center;
+    }
+
+    .logo:before { content: "S"; font-size: 24px; color: var(--cyan); }
+    .logo small, .nav-label, .nav-item .nav-text, .connection-mini { display: none; }
+    .nav-item { justify-content: center; padding: 13px 5px; }
+    .nav-icon { font-size: 19px; }
+    .main { margin-left: 65px; width: calc(100% - 65px); padding: 18px 13px 35px; }
+    .hero { grid-template-columns: 1fr; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .mood-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .topbar { align-items: flex-start; }
+    .live-pill { display: none; }
+}
+
+@media(max-width:420px) {
+    .grid-4 { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .card { padding: 13px; }
+    .metric-value { font-size: 20px; }
+    .welcome-card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <div class="logo">SYS<span>PET</span><small>SYSTEM INTELLIGENCE</small></div>
+
+    <div class="nav-label">MAIN SYSTEM</div>
+
+    <button class="nav-item active" data-page="command">
+        <span class="nav-icon">⌂</span><span class="nav-text">Command Center</span>
+    </button>
+
+    <button class="nav-item" data-page="pulse">
+        <span class="nav-icon">◉</span><span class="nav-text">System Pulse</span>
+    </button>
+
+    <button class="nav-item" data-page="mood">
+        <span class="nav-icon">♡</span><span class="nav-text">Mood Lab</span>
+    </button>
+
+    <div class="nav-label">OBSERVATION</div>
+
+    <button class="nav-item" data-page="process">
+        <span class="nav-icon">▤</span><span class="nav-text">Process Observatory</span>
+    </button>
+
+    <button class="nav-item" data-page="network">
+        <span class="nav-icon">⌁</span><span class="nav-text">Network Observatory</span>
+    </button>
+
+    <button class="nav-item" data-page="alerts">
+        <span class="nav-icon">⚑</span><span class="nav-text">Alerts & Incidents</span>
+    </button>
+
+    <div class="nav-label">INTELLIGENCE</div>
+
+    <button class="nav-item" data-page="history">
+        <span class="nav-icon">◷</span><span class="nav-text">History & Intelligence</span>
+    </button>
+
+    <button class="nav-item" data-page="control">
+        <span class="nav-icon">⚙</span><span class="nav-text">Control Room</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="connection-mini">
+            <strong>System connection</strong>
+            <span id="sideConnection"><i class="dot off"></i>Connecting...</span>
+        </div>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div class="breadcrumb">SYS<span style="color:var(--cyan)">PET</span> / <strong id="currentPage">Command Center</strong></div>
+    <div class="top-actions">
+        <span class="live-pill" id="livePill">● LIVE MONITORING</span>
+        <button class="refresh-btn" id="refreshButton">↻ Refresh</button>
+    </div>
+</header>
+
+<!-- COMMAND CENTER -->
+
+<section class="page active" id="command">
+
+    <div class="hero">
+
+        <div class="welcome-card">
+            <h1>Welcome to <span>SysPet.</span></h1>
+            <p>Your intelligent system companion is monitoring the environment, observing system behaviour, and translating technical conditions into meaningful moods.</p>
+            <div class="welcome-status" id="welcomeStatus">● Waiting for system data</div>
+        </div>
+
+        <div class="mascot-card">
+            <div class="mascot" id="mascot">
+                <div class="mascot-face">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="mouth"></div>
+            </div>
+            <div class="mascot-name">SYS-PET</div>
+            <div class="mascot-mood" id="mascotMood">Waiting for its first reading...</div>
+        </div>
+
+    </div>
+
+    <div class="grid grid-4">
+
+        <div class="card">
+            <div class="card-title">CPU Usage</div>
+            <div class="metric-value" id="cpuValue">--%</div>
+            <div class="metric-sub">Processor utilization</div>
+            <div class="progress"><span id="cpuBar"></span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">RAM Usage</div>
+            <div class="metric-value" id="ramValue">--%</div>
+            <div class="metric-sub">Memory utilization</div>
+            <div class="progress pink-bar"><span id="ramBar"></span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Disk Usage</div>
+            <div class="metric-value" id="diskValue">--%</div>
+            <div class="metric-sub">Storage utilization</div>
+            <div class="progress green-bar"><span id="diskBar"></span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Active Processes</div>
+            <div class="metric-value" id="processValue">--</div>
+            <div class="metric-sub">Detected process count</div>
+        </div>
+
+    </div>
+
+    <div class="section-title">SYSTEM INTELLIGENCE</div>
+
+    <div class="grid grid-2">
+
+        <div class="card health-card">
+            <div class="health-ring" id="healthRing">
+                <strong id="healthValue">--</strong>
+            </div>
+            <div class="health-copy">
+                <h3>System Health Score</h3>
+                <p id="healthDescription">Waiting for sufficient system readings.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Why is SysPet feeling this way?</div>
+            <div class="explanation" id="moodExplanation">
+                <strong>Waiting for Senses...</strong><br>
+                SysPet will explain its mood using the available system readings.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section-title">SYSTEM INFORMATION</div>
+
+    <div class="card">
+        <div class="grid grid-3">
+            <div>
+                <div class="card-title">Hostname</div>
+                <div class="metric-value" style="font-size:16px" id="hostnameValue">--</div>
+            </div>
+            <div>
+                <div class="card-title">Username</div>
+                <div class="metric-value" style="font-size:16px" id="usernameValue">--</div>
+            </div>
+            <div>
+                <div class="card-title">System Uptime</div>
+                <div class="metric-value" style="font-size:16px" id="uptimeValue">--</div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- SYSTEM PULSE -->
+
+<section class="page" id="pulse">
+
+    <div class="page-heading">
+        <h1>System Pulse</h1>
+        <p>A live overview of the machine's resource utilization.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+        <div class="card">
+            <div class="card-title">CPU PERFORMANCE</div>
+            <div class="big-number" id="pulseCpu">--%</div>
+            <div class="progress"><span id="pulseCpuBar"></span></div>
+            <div class="stat-line"><span>Current utilization</span><strong id="pulseCpuStatus">Waiting</strong></div>
+            <div class="stat-line"><span>1-minute load average</span><strong id="load1">--</strong></div>
+            <div class="stat-line"><span>5-minute load average</span><strong id="load5">--</strong></div>
+            <div class="stat-line"><span>15-minute load average</span><strong id="load15">--</strong></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">MEMORY PERFORMANCE</div>
+            <div class="big-number" id="pulseRam">--%</div>
+            <div class="progress pink-bar"><span id="pulseRamBar"></span></div>
+            <div class="stat-line"><span>RAM total</span><strong id="ramTotal">--</strong></div>
+            <div class="stat-line"><span>RAM available</span><strong id="ramAvailable">--</strong></div>
+            <div class="stat-line"><span>Swap utilization</span><strong id="swapValue">--%</strong></div>
+            <div class="stat-line"><span>Swap total</span><strong id="swapTotal">--</strong></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">STORAGE PERFORMANCE</div>
+            <div class="big-number" id="pulseDisk">--%</div>
+            <div class="progress green-bar"><span id="pulseDiskBar"></span></div>
+            <div class="stat-line"><span>Total storage</span><strong id="diskTotal">--</strong></div>
+            <div class="stat-line"><span>Used storage</span><strong id="diskUsed">--</strong></div>
+            <div class="stat-line"><span>Available storage</span><strong id="diskAvailable">--</strong></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">THERMAL MONITOR</div>
+            <div class="big-number" id="temperatureValue">--°C</div>
+            <div class="explanation" id="temperatureDescription">
+                Temperature information will appear when supported by the system sensors.
+            </div>
+            <div class="stat-line"><span>High CPU processes</span><strong id="highCpu">--</strong></div>
+            <div class="stat-line"><span>Zombie processes</span><strong id="zombieValue">--</strong></div>
+        </div>
+
+    </div>
+
+    <div class="section-title">SYSTEM READING DETAILS</div>
+    <div class="card">
+        <div class="stat-line"><span>Last successful update</span><strong id="lastUpdate">--</strong></div>
+        <div class="stat-line"><span>System uptime</span><strong id="pulseUptime">--</strong></div>
+        <div class="stat-line"><span>Process count</span><strong id="pulseProcesses">--</strong></div>
+        <div class="stat-line"><span>API status</span><strong id="pulseApi">Waiting</strong></div>
+    </div>
+
+</section>
+
+<!-- MOOD LAB -->
+
+<section class="page" id="mood">
+
+    <div class="page-heading">
+        <h1>Mood Lab</h1>
+        <p>Explore the seven emotional states supported by the SysPet experience.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+        <div class="card">
+            <div class="card-title">CURRENT SYSTEM MOOD</div>
+            <div class="big-number" id="moodCurrent">😊 Happy</div>
+            <div class="metric-sub" id="moodSource">Waiting for live Senses data</div>
+            <div class="explanation" id="moodLabExplanation">Your live mood will be explained here.</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">MOOD PREVIEW</div>
+            <p class="empty-state">Select a mood to preview how SysPet reacts. Previewing does not change the real Senses detection.</p>
+            <button class="action-btn" id="returnLive">↻ Return to live mood</button>
+            <div class="metric-sub" id="previewStatus" style="margin-top:12px">Live mood active</div>
+        </div>
+
+    </div>
+
+    <div class="section-title">EXPLORE ALL SEVEN MOODS</div>
+
+    <div class="mood-grid" id="moodGrid">
+
+        <button class="mood-btn" data-mood="Happy">
+            <span class="emoji">😊</span><strong>Happy</strong><small>Normal state</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Tired">
+            <span class="emoji">😴</span><strong>Tired</strong><small>System under load</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Hungry">
+            <span class="emoji">🍔</span><strong>Hungry</strong><small>Low disk space</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Feverish">
+            <span class="emoji">🤒</span><strong>Feverish</strong><small>Thermal / CPU warning</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Scared">
+            <span class="emoji">😨</span><strong>Scared</strong><small>Guard Dog integration</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Worried">
+            <span class="emoji">😟</span><strong>Worried</strong><small>Brain integration</small>
+        </button>
+
+        <button class="mood-btn" data-mood="Sleeping">
+            <span class="emoji">💤</span><strong>Sleeping</strong><small>Future idle state</small>
+        </button>
+
+    </div>
+
+    <div class="section-title">MOOD INTELLIGENCE</div>
+
+    <div class="card">
+        <div class="card-title">HOW MOOD DETECTION WORKS</div>
+        <div class="info-list">
+            <div class="info-row"><span>Happy</span><strong>Normal Senses condition</strong></div>
+            <div class="info-row"><span>Tired</span><strong>High CPU usage or system load</strong></div>
+            <div class="info-row"><span>Hungry</span><strong>Low available disk space</strong></div>
+            <div class="info-row"><span>Feverish</span><strong>High temperature or CPU fallback condition</strong></div>
+            <div class="info-row"><span>Scared</span><strong>Reserved for Guard Dog integration</strong></div>
+            <div class="info-row"><span>Worried</span><strong>Reserved for Brain integration</strong></div>
+            <div class="info-row"><span>Sleeping</span><strong>Reserved for future idle-state logic</strong></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- PROCESS OBSERVATORY -->
+
+<section class="page" id="process">
+
+    <div class="page-heading">
+        <h1>Process Observatory</h1>
+        <p>Observe process activity and system resource indicators.</p>
+    </div>
+
+    <div class="grid grid-3">
+
+        <div class="card">
+            <div class="card-title">TOTAL PROCESSES</div>
+            <div class="big-number" id="processTotal">--</div>
+            <div class="metric-sub">Processes detected by Senses</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">HIGH CPU PROCESSES</div>
+            <div class="big-number" id="processHigh">--</div>
+            <div class="metric-sub">High CPU process count</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">ZOMBIE PROCESSES</div>
+            <div class="big-number" id="processZombie">--</div>
+            <div class="metric-sub">Zombie process count</div>
+        </div>
+
+    </div>
+
+    <div class="section-title">PROCESS INTELLIGENCE</div>
+
+    <div class="card">
+        <div class="card-title">PROCESS MONITORING</div>
+        <div class="explanation">
+            SysPet currently receives process counts and high-CPU process counts from Senses.
+            Individual process names, IDs and termination controls are not exposed by the current API.
+        </div>
+
+        <div class="info-list">
+            <div class="info-row"><span>Monitoring status</span><strong id="processMonitoring">Waiting</strong></div>
+            <div class="info-row"><span>Process count</span><strong id="processCountDetail">--</strong></div>
+            <div class="info-row"><span>High CPU process count</span><strong id="processHighDetail">--</strong></div>
+            <div class="info-row"><span>Zombie process count</span><strong id="processZombieDetail">--</strong></div>
+        </div>
+    </div>
+
+    <div class="section-title">SAFETY NOTICE</div>
+    <div class="alert warning">
+        <strong>Observation only</strong>
+        <small>SysPet does not automatically terminate or modify processes. Future process controls should require explicit authorization and safety checks.</small>
+    </div>
+
+</section>
+
+<!-- NETWORK OBSERVATORY -->
+
+<section class="page" id="network">
+
+    <div class="page-heading">
+        <h1>Network Observatory</h1>
+        <p>Observe network traffic totals and active network interfaces.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+        <div class="card">
+            <div class="card-title">TOTAL DATA RECEIVED</div>
+            <div class="big-number" id="networkRx">--</div>
+            <div class="metric-sub">Cumulative received bytes</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">TOTAL DATA TRANSMITTED</div>
+            <div class="big-number" id="networkTx">--</div>
+            <div class="metric-sub">Cumulative transmitted bytes</div>
+        </div>
+
+    </div>
+
+    <div class="section-title">NETWORK ACTIVITY</div>
+
+    <div class="card">
+        <div class="card-title">TRAFFIC MONITOR</div>
+        <div class="info-list">
+            <div class="info-row"><span>Received data</span><strong id="rxDetail">--</strong></div>
+            <div class="info-row"><span>Transmitted data</span><strong id="txDetail">--</strong></div>
+            <div class="info-row"><span>Current download rate</span><strong id="rxRate">Calculating...</strong></div>
+            <div class="info-row"><span>Current upload rate</span><strong id="txRate">Calculating...</strong></div>
+        </div>
+        <div class="explanation">
+            Traffic rates are calculated from consecutive Senses readings. They are estimates based on the collected byte counters.
+        </div>
+    </div>
+
+    <div class="section-title">ACTIVE INTERFACES</div>
+
+    <div class="card">
+        <div class="card-title">DETECTED NETWORK INTERFACES</div>
+        <div id="interfaces"><div class="empty-state">Waiting for interface information...</div></div>
+    </div>
+
+</section>
+
+<!-- ALERTS -->
+
+<section class="page" id="alerts">
+
+    <div class="page-heading">
+        <h1>Alerts & Incidents</h1>
+        <p>Understand system conditions that may require attention.</p>
+    </div>
+
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-title">CURRENT MOOD</div>
+            <div class="big-number" id="alertMood">--</div>
+            <div class="metric-sub">Senses mood</div>
+        </div>
+        <div class="card">
+            <div class="card-title">HIGH CPU PROCESSES</div>
+            <div class="big-number" id="alertCpu">--</div>
+            <div class="metric-sub">Reported by Senses</div>
+        </div>
+        <div class="card">
+            <div class="card-title">ZOMBIE PROCESSES</div>
+            <div class="big-number" id="alertZombie">--</div>
+            <div class="metric-sub">Reported by Senses</div>
+        </div>
+    </div>
+
+    <div class="section-title">LIVE SYSTEM ASSESSMENT</div>
+
+    <div class="card">
+        <div id="alertList">
+            <div class="empty-state">Waiting for system readings...</div>
+        </div>
+    </div>
+
+    <div class="section-title">INTEGRATION STATUS</div>
+
+    <div class="card">
+        <div class="component">
+            <div class="component-icon">👁️</div>
+            <div class="component-info">
+                <strong>Senses</strong>
+                <small>System metric collection and mood detection</small>
+            </div>
+            <span class="status-tag" id="sensesStatus">Waiting</span>
+        </div>
+
+        <div class="component">
+            <div class="component-icon">🧠</div>
+            <div class="component-info">
+                <strong>Brain</strong>
+                <small>Reserved for intelligent reasoning and Worried mood</small>
+            </div>
+            <span class="status-tag pending">Pending</span>
+        </div>
+
+        <div class="component">
+            <div class="component-icon">🛡️</div>
+            <div class="component-info">
+                <strong>Guard Dog</strong>
+                <small>Reserved for security monitoring and Scared mood</small>
+            </div>
+            <span class="status-tag pending">Pending</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="page" id="history">
+
+    <div class="page-heading">
+        <h1>History & Intelligence</h1>
+        <p>Review recorded mood transitions and system achievements.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+        <div class="card">
+            <div class="card-title">RECORDED MOOD EVENTS</div>
+            <div class="big-number" id="historyCount">0</div>
+            <div class="metric-sub">Transitions available from the current API response</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">LATEST SYSTEM MOOD</div>
+            <div class="big-number" id="historyMood">--</div>
+            <div class="metric-sub">Latest recorded Senses mood</div>
+        </div>
+
+    </div>
+
+    <div class="section-title">MOOD HISTORY</div>
+
+    <div class="card">
+        <div id="historyList">
+            <div class="empty-state">No mood history available yet.</div>
+        </div>
+    </div>
+
+    <div class="section-title">SYSTEM ACHIEVEMENTS</div>
+
+    <div class="grid grid-3" id="achievementGrid">
+
+        <div class="achievement">
+            <div class="emoji">👁️</div>
+            <strong>First Contact</strong>
+            <small>Connect successfully to the Senses API.</small>
+        </div>
+
+        <div class="achievement">
+            <div class="emoji">📡</div>
+            <strong>Signal Detected</strong>
+            <small>Receive network monitoring data.</small>
+        </div>
+
+        <div class="achievement">
+            <div class="emoji">🧠</div>
+            <strong>Intelligence Ready</strong>
+            <small>Reserved for future Brain integration.</small>
+        </div>
+
+    </div>
+
+    <div class="section-title">DATA LIMITATIONS</div>
+    <div class="explanation">
+        The current API returns up to ten recorded mood transitions, not a complete historical record of every metric. Historical CPU, RAM and network charts will become possible once time-series data is exposed through the API.
+    </div>
+
+</section>
+
+<!-- CONTROL ROOM -->
+
+<section class="page" id="control">
+
+    <div class="page-heading">
+        <h1>Control Room</h1>
+        <p>Manage the dashboard's monitoring behaviour and inspect its connections.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+        <div class="card">
+            <div class="card-title">MONITORING CONTROL</div>
+            <div class="big-number" id="monitorState">ACTIVE</div>
+            <div class="metric-sub">Automatic API polling</div>
+            <div style="margin-top:20px">
+                <button class="action-btn" id="toggleMonitoring">Pause monitoring</button>
+                <button class="action-btn" id="manualRefresh">Refresh now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">API CONNECTION</div>
+            <div class="big-number" id="apiConnection">WAITING</div>
+            <div class="metric-sub" id="apiMessage">Checking web/api.php</div>
+            <div class="progress"><span id="apiBar"></span></div>
+        </div>
+
+    </div>
+
+    <div class="section-title">COMPONENT INTELLIGENCE MAP</div>
+
+    <div class="card">
+
+        <div class="component">
+            <div class="component-icon">👁️</div>
+            <div class="component-info">
+                <strong>Senses</strong>
+                <small>Collector → CSV → PHP API → Dashboard</small>
+            </div>
+            <span class="status-tag" id="controlSenses">Waiting</span>
+        </div>
+
+        <div class="component">
+            <div class="component-icon">🧠</div>
+            <div class="component-info">
+                <strong>Brain</strong>
+                <small>Future reasoning and Worried mood integration</small>
+            </div>
+            <span class="status-tag pending">Pending</span>
+        </div>
+
+        <div class="component">
+            <div class="component-icon">🛡️</div>
+            <div class="component-info">
+                <strong>Guard Dog</strong>
+                <small>Future security monitoring and Scared mood integration</small>
+            </div>
+            <span class="status-tag pending">Pending</span>
+        </div>
+
+        <div class="component">
+            <div class="component-icon">🎭</div>
+            <div class="component-info">
+                <strong>Face</strong>
+                <small>Dashboard interface and visual experience</small>
+            </div>
+            <span class="status-tag">Active</span>
+        </div>
+
+    </div>
+
+    <div class="section-title">SYSTEM DETAILS</div>
+
+    <div class="card">
+        <div class="info-list">
+            <div class="info-row"><span>Hostname</span><strong id="controlHostname">--</strong></div>
+            <div class="info-row"><span>Username</span><strong id="controlUsername">--</strong></div>
+            <div class="info-row"><span>Last update</span><strong id="controlUpdate">--</strong></div>
+            <div class="info-row"><span>Polling interval</span><strong>5 seconds</strong></div>
+            <div class="info-row"><span>API endpoint</span><strong>api.php</strong></div>
+        </div>
+    </div>
+
+</section>
+
+<div class="footer-note">
+    SYSPET • SYSTEM INTELLIGENCE PLATFORM • LIVE DATA FROM SENSES
+</div>
+
+</main>
+</div>
+
+<script>
+
+const moodData = {
+    Happy: {
+        emoji: "😊",
+        description: "The available Senses readings indicate a normal system condition."
+    },
+    Tired: {
+        emoji: "😴",
+        description: "CPU usage or system load is high. The system may be working harder than usual."
+    },
+    Hungry: {
+        emoji: "🍔",
+        description: "Available disk space is low. The system may need more storage capacity."
+    },
+    Feverish: {
+        emoji: "🤒",
+        description: "A high temperature or the configured high-CPU fallback condition has been detected."
+    },
+    Scared: {
+        emoji: "😨",
+        description: "This mood is reserved for security events detected by the future Guard Dog component."
+    },
+    Worried: {
+        emoji: "😟",
+        description: "This mood is reserved for reasoning and analysis by the future Brain component."
+    },
+    Sleeping: {
+        emoji: "💤",
+        description: "This mood is reserved for future idle-state detection."
+    }
+};
+
+let latestData = null;
+let previewMood = null;
+let monitoring = true;
+let previousNetwork = null;
+let previousNetworkTime = null;
+let timer = null;
+
+const $ = id => document.getElementById(id);
+
+function number(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+}
+
+function percent(value) {
+    const n = number(value);
+    return n === null ? null : Math.max(0,Math.min(100,n));
+}
+
+function showValue(id,value,suffix="") {
+    $(id).textContent = value === null || value === undefined || value === ""
+        ? "--"
+        : value + suffix;
+}
+
+function setBar(id,value) {
+    $(id).style.width = (percent(value) ?? 0) + "%";
+}
+
+function formatBytes(value) {
+    const n = number(value);
+    if (n === null) return "--";
+
+    if (n < 0) return "--";
+    if (n === 0) return "0 B";
+
+    const units = ["B","KB","MB","GB","TB"];
+    const i = Math.min(Math.floor(Math.log(n)/Math.log(1024)),4);
+
+    return (n/Math.pow(1024,i)).toFixed(2) + " " + units[i];
+}
+
+function formatRate(value) {
+    if (value === null || !Number.isFinite(value) || value < 0) return "Calculating...";
+    return formatBytes(value) + "/s";
+}
+
+function formatUptime(value) {
+    const seconds = number(value);
+    if (seconds === null) return "--";
+
+    const days = Math.floor(seconds/86400);
+    const hours = Math.floor((seconds%86400)/3600);
+    const minutes = Math.floor((seconds%3600)/60);
+
+    return days + "d " + hours + "h " + minutes + "m";
+}
+
+function formatDate(value) {
+    if (!value) return "--";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleString();
+}
+
+function moodName(value) {
+    if (!value) return "Happy";
+
+    const clean = String(value).trim();
+    if (clean.toLowerCase() === "normal") return "Happy";
+
+    const found = Object.keys(moodData).find(
+        m => m.toLowerCase() === clean.toLowerCase()
+    );
+
+    return found || "Happy";
+}
+
+function getLiveMood(data) {
+    return moodName(data.senses_mood);
+}
+
+function displayMood(mood) {
+    const info = moodData[mood] || moodData.Happy;
+
+    $("mascotMood").textContent = mood + " " + info.emoji;
+    $("moodCurrent").textContent = info.emoji + " " + mood;
+    $("moodLabExplanation").textContent = info.description;
+
+    $("mascot").className = "mascot";
+
+    if (mood === "Sleeping") {
+        $("mascot").classList.add("sleeping");
+    } else if (["Tired","Hungry","Feverish","Scared"].includes(mood)) {
+        $("mascot").classList.add(mood.toLowerCase());
+    }
+
+    $("moodExplanation").innerHTML =
+        "<strong>" + mood + " " + info.emoji + "</strong><br>" +
+        info.description;
+
+    $("alertMood").textContent = mood;
+
+    document.querySelectorAll(".mood-btn").forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.mood === mood
+        );
+    });
+}
+
+function showHealth(data) {
+    const cpu = percent(data.cpu_usage_percent);
+    const ram = percent(data.ram_used_percent);
+    const disk = percent(data.disk_used_percent);
+    const swap = percent(data.swap_used_percent);
+
+    if ([cpu,ram,disk].some(v => v === null)) {
+        $("healthValue").textContent = "--";
+        $("healthDescription").textContent = "Not enough readings to calculate system health.";
+        return;
+    }
+
+    // A transparent dashboard estimate, not an OS health diagnosis.
+    const score = Math.round(
+        100 - (
+            cpu * .30 +
+            ram * .30 +
+            disk * .30 +
+            (swap === null ? 0 : swap * .10)
+        )
+    );
+
+    const bounded = Math.max(0,Math.min(100,score));
+
+    $("healthValue").textContent = bounded;
+    $("healthRing").style.background =
+        "conic-gradient(var(--cyan) " + bounded*3.6 +
+        "deg, #27334a " + bounded*3.6 + "deg)";
+
+    let description = "System resource usage is relatively low.";
+
+    if (bounded < 40) description = "Several resource indicators suggest the system may need attention.";
+    else if (bounded < 70) description = "Some resource usage is elevated. Continue monitoring.";
+    else description = "The measured resource usage currently looks comfortable.";
+
+    $("healthDescription").textContent =
+        description + " This score is an estimate based on CPU, RAM, disk and swap usage.";
+}
+
+function setConnection(connected,message="") {
+    const side = $("sideConnection");
+
+    side.innerHTML = connected
+        ? '<i class="dot"></i> Connected'
+        : '<i class="dot off"></i> Disconnected';
+
+    $("welcomeStatus").textContent = connected
+        ? "● Senses connection established"
+        : "● Waiting for Senses connection";
+
+    $("apiConnection").textContent = connected ? "ONLINE" : "OFFLINE";
+    $("apiMessage").textContent = message || (connected ? "API responding successfully" : "Unable to reach API");
+    $("apiBar").style.width = connected ? "100%" : "0%";
+    $("pulseApi").textContent = connected ? "Connected" : "Disconnected";
+
+    $("sensesStatus").textContent = connected ? "Connected" : "Offline";
+    $("controlSenses").textContent = connected ? "Connected" : "Offline";
+
+    $("sensesStatus").classList.toggle("pending",!connected);
+    $("controlSenses").classList.toggle("pending",!connected);
+}
+
+function updateNetwork(data) {
+    const rx = number(data.network_rx_bytes);
+    const tx = number(data.network_tx_bytes);
+
+    showValue("networkRx",rx === null ? "--" : formatBytes(rx));
+    showValue("networkTx",tx === null ? "--" : formatBytes(tx));
+
+    $("rxDetail").textContent = rx === null ? "--" : formatBytes(rx);
+    $("txDetail").textContent = tx === null ? "--" : formatBytes(tx);
+
+    const now = Date.now();
+
+    if (
+        rx !== null && tx !== null &&
+        previousNetwork &&
+        previousNetworkTime &&
+        now > previousNetworkTime
+    ) {
+        const seconds = (now-previousNetworkTime)/1000;
+
+        $("rxRate").textContent = formatRate(
+            Math.max(0,rx-previousNetwork.rx)/seconds
+        );
+
+        $("txRate").textContent = formatRate(
+            Math.max(0,tx-previousNetwork.tx)/seconds
+        );
+    } else {
+        $("rxRate").textContent = "Calculating...";
+        $("txRate").textContent = "Calculating...";
+    }
+
+    if (rx !== null && tx !== null) {
+        previousNetwork = {rx,tx};
+        previousNetworkTime = now;
+    }
+
+    const raw = data.active_network_interfaces;
+
+    let interfaces = [];
+
+    if (Array.isArray(raw)) {
+        interfaces = raw;
+    } else if (typeof raw === "string" && raw.trim()) {
+        interfaces = raw.split(/[,\s]+/).filter(Boolean);
+    }
+
+    $("interfaces").innerHTML = interfaces.length
+        ? interfaces.map(name =>
+            '<span class="interface-chip"></span>'
+          ).join("")
+        : '<div class="empty-state">No active interface information available.</div>';
+
+    if (interfaces.length) {
+        $("interfaces").querySelectorAll(".interface-chip").forEach((el,i) => {
+            el.textContent = interfaces[i];
+        });
+    }
+}
+
+function updateMoodHistory(history) {
+    const list = $("historyList");
+
+    if (!Array.isArray(history) || history.length === 0) {
+        list.innerHTML = '<div class="empty-state">No mood transitions recorded yet. The history will appear when Senses records mood changes.</div>';
+        $("historyCount").textContent = "0";
+        return;
+    }
+
+    $("historyCount").textContent = history.length;
+
+    list.innerHTML = "";
+
+    [...history].reverse().forEach(item => {
+        const mood = moodName(item.mood);
+        const info = moodData[mood];
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const icon = document.createElement("span");
+        icon.className = "history-icon";
+        icon.textContent = info.emoji;
+
+        const content = document.createElement("div");
+        content.style.flex = "1";
+
+        const strong = document.createElement("strong");
+        strong.textContent = mood;
+
+        const small = document.createElement("small");
+        small.textContent = formatDate(item.timestamp);
+
+        content.append(strong,small);
+        row.append(icon,content);
+        list.appendChild(row);
+    });
+}
+
+function updateAlerts(data) {
+    const alerts = [];
+
+    const cpu = number(data.cpu_usage_percent);
+    const ram = number(data.ram_used_percent);
+    const disk = number(data.disk_used_percent);
+    const temp = number(data.cpu_temperature_c);
+    const zombies = number(data.zombie_processes);
+    const mood = getLiveMood(data);
+
+    if (cpu !== null && cpu >= 70) {
+        alerts.push({
+            type:"warning",
+            title:"High CPU utilization",
+            detail:"CPU usage is " + cpu + "%."
+        });
+    }
+
+    if (ram !== null && ram >= 85) {
+        alerts.push({
+            type:"warning",
+            title:"High memory utilization",
+            detail:"RAM usage is " + ram + "%."
+        });
+    }
+
+    if (disk !== null && disk >= 85) {
+        alerts.push({
+            type:"warning",
+            title:"Storage utilization is high",
+            detail:"Disk usage is " + disk + "%."
+        });
+    }
+
+    if (temp !== null && temp >= 80) {
+        alerts.push({
+            type:"danger",
+            title:"High CPU temperature",
+            detail:"Reported temperature is " + temp + "°C."
+        });
+    }
+
+    if (zombies !== null && zombies > 0) {
+        alerts.push({
+            type:"warning",
+            title:"Zombie processes detected",
+            detail:zombies + " zombie process(es) reported."
+        });
+    }
+
+    if (mood === "Hungry") {
+        alerts.push({
+            type:"warning",
+            title:"Low available storage",
+            detail:"Senses has reported the Hungry mood."
+        });
+    }
+
+    if (mood === "Tired") {
+        alerts.push({
+            type:"warning",
+            title:"System load concern",
+            detail:"Senses has reported the Tired mood."
+        });
+    }
+
+    if (mood === "Feverish") {
+        alerts.push({
+            type:"danger",
+            title:"Feverish mood detected",
+            detail:"Check temperature and high-CPU indicators."
+        });
+    }
+
+    if (!alerts.length) {
+        alerts.push({
+            type:"good",
+            title:"No current dashboard warnings",
+            detail:"No conditions in the dashboard's assessment rules are currently triggered."
+        });
+    }
+
+    $("alertList").innerHTML = alerts.map(a =>
+        '<div class="alert ' + a.type + '">' +
+        '<strong>' + a.title + '</strong>' +
+        '<small>' + a.detail + '</small>' +
+        '</div>'
+    ).join("");
+}
+
+function updateDashboard(data) {
+    latestData = data;
+
+    const cpu = percent(data.cpu_usage_percent);
+    const ram = percent(data.ram_used_percent);
+    const disk = percent(data.disk_used_percent);
+    const swap = percent(data.swap_used_percent);
+
+    showValue("cpuValue",cpu,"%");
+    showValue("ramValue",ram,"%");
+    showValue("diskValue",disk,"%");
+    showValue("processValue",data.process_count);
+
+    setBar("cpuBar",cpu);
+    setBar("ramBar",ram);
+    setBar("diskBar",disk);
+
+    showValue("pulseCpu",cpu,"%");
+    showValue("pulseRam",ram,"%");
+    showValue("pulseDisk",disk,"%");
+
+    setBar("pulseCpuBar",cpu);
+    setBar("pulseRamBar",ram);
+    setBar("pulseDiskBar",disk);
+
+    $("pulseCpuStatus").textContent =
+        cpu === null ? "Unavailable" :
+        cpu >= 70 ? "High" :
+        cpu >= 40 ? "Moderate" : "Low";
+
+    $("hostnameValue").textContent = data.hostname || "--";
+    $("usernameValue").textContent = data.username || "--";
+    $("uptimeValue").textContent = formatUptime(data.uptime_seconds);
+
+    $("pulseUptime").textContent = formatUptime(data.uptime_seconds);
+    $("pulseProcesses").textContent = data.process_count ?? "--";
+
+    $("load1").textContent = data.load_1min ?? "--";
+    $("load5").textContent = data.load_5min ?? "--";
+    $("load15").textContent = data.load_15min ?? "--";
+
+    $("ramTotal").textContent = formatBytes(number(data.ram_total_kb)*1024);
+    $("ramAvailable").textContent = formatBytes(number(data.ram_available_kb)*1024);
+    $("swapValue").textContent = swap === null ? "--" : swap + "%";
+    $("swapTotal").textContent = formatBytes(number(data.swap_total_kb)*1024);
+
+    $("diskTotal").textContent = formatBytes(data.disk_total_bytes);
+    $("diskUsed").textContent = formatBytes(data.disk_used_bytes);
+    $("diskAvailable").textContent = formatBytes(data.disk_available_bytes);
+
+    const temp = number(data.cpu_temperature_c);
+
+    $("temperatureValue").textContent =
+        temp === null ? "N/A" : temp + "°C";
+
+    $("temperatureDescription").textContent =
+        temp === null
+        ? "Temperature data is unavailable from the current Senses reading."
+        : temp >= 80
+            ? "Temperature is at or above the configured 80°C warning threshold."
+            : "Temperature reading received successfully.";
+
+    $("highCpu").textContent = data.high_cpu_processes ?? "--";
+    $("zombieValue").textContent = data.zombie_processes ?? "--";
+
+    $("processTotal").textContent = data.process_count ?? "--";
+    $("processHigh").textContent = data.high_cpu_processes ?? "--";
+    $("processZombie").textContent = data.zombie_processes ?? "--";
+
+    $("processCountDetail").textContent = data.process_count ?? "--";
+    $("processHighDetail").textContent = data.high_cpu_processes ?? "--";
+    $("processZombieDetail").textContent = data.zombie_processes ?? "--";
+    $("processMonitoring").textContent = "Connected to Senses";
+
+    $("alertCpu").textContent = data.high_cpu_processes ?? "--";
+    $("alertZombie").textContent = data.zombie_processes ?? "--";
+
+    $("controlHostname").textContent = data.hostname || "--";
+    $("controlUsername").textContent = data.username || "--";
+
+    $("lastUpdate").textContent = formatDate(data.timestamp);
+    $("controlUpdate").textContent = formatDate(data.timestamp);
+
+    $("historyMood").textContent = getLiveMood(data);
+
+    showHealth(data);
+    updateNetwork(data);
+    updateMoodHistory(data.mood_history);
+    updateAlerts(data);
+
+    if (!previewMood) {
+        displayMood(getLiveMood(data));
+        $("moodSource").textContent = "Live mood from Senses";
+    }
+
+    if (previewMood) {
+        $("moodSource").textContent = "Preview mode — live Senses mood is " + getLiveMood(data);
+    }
+}
+
+async function fetchData() {
+    if (!monitoring && !arguments[0]) return;
+
+    try {
+        const response = await fetch(
+            "api.php?t=" + Date.now(),
+            {cache:"no-store"}
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "API request failed");
+        }
+
+        setConnection(true,"API responding successfully");
+        updateDashboard(data);
+
+    } catch (error) {
+        setConnection(false,error.message);
+        $("processMonitoring").textContent = "Disconnected";
+    }
+}
+
+function startMonitoring() {
+    if (timer) clearInterval(timer);
+
+    timer = setInterval(() => {
+        if (monitoring) fetchData();
+    },5000);
+}
+
+function navigate(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.toggle("active",page.id === pageId);
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle("active",button.dataset.page === pageId);
+    });
+
+    const active = document.querySelector('.nav-item[data-page="' + pageId + '"]');
+
+    $("currentPage").textContent =
+        active ? active.querySelector(".nav-text").textContent : "SysPet";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-item").forEach(button => {
+    button.addEventListener("click",() => navigate(button.dataset.page));
+});
+
+document.querySelectorAll(".mood-btn").forEach(button => {
+    button.addEventListener("click",() => {
+        previewMood = button.dataset.mood;
+        displayMood(previewMood);
+
+        $("moodSource").textContent = "Manual mood preview";
+        $("previewStatus").textContent = "Preview active: " + previewMood;
+    });
+});
+
+$("returnLive").addEventListener("click",() => {
+    previewMood = null;
+
+    $("previewStatus").textContent = "Live mood active";
+
+    if (latestData) {
+        displayMood(getLiveMood(latestData));
+        $("moodSource").textContent = "Live mood from Senses";
+    }
+});
+
+$("refreshButton").addEventListener("click",() => fetchData(true));
+
+$("manualRefresh").addEventListener("click",() => fetchData(true));
+
+$("toggleMonitoring").addEventListener("click",() => {
+    monitoring = !monitoring;
+
+    $("monitorState").textContent = monitoring ? "ACTIVE" : "PAUSED";
+    $("toggleMonitoring").textContent = monitoring ? "Pause monitoring" : "Resume monitoring";
+
+    $("livePill").textContent = monitoring ? "● LIVE MONITORING" : "● MONITORING PAUSED";
+    $("livePill").classList.toggle("paused",!monitoring);
+
+    if (monitoring) fetchData(true);
+});
+
+function initialize() {
+    fetchData(true);
+    startMonitoring();
+}
+
+initialize();
+
+</script>
+</body>
+</html>

@@ -56,14 +56,14 @@ END {
     pred = cpu[n] + slope * steps
     if (pred < 0) pred = 0
     if (pred > 100) pred = 100
-    if (pred >= limit) {
+    if (pred >= limit && cpu[n] < limit) {
         print "STATUS=worried"
         printf "PRED_CPU=%.1f\n", pred
         printf "REASON=CPU is %s%% now; on the trend of the last %d readings it ends up over the %s%% limit in 30 minutes.\n", cpu[n], count, limit
     } else {
         print "STATUS=happy"
         printf "PRED_CPU=%.1f\n", pred
-        printf "REASON=CPU is %s%% now; on the trend of the last %d readings it stays at %.0f%% in 30 minutes, under the %s%% limit.\n", cpu[n], count, pred, limit
+        printf "REASON=CPU is %s%% now; on the trend of the last %d readings it is at %.0f%% in 30 minutes (limit %s%%).\n", cpu[n], count, pred, limit
     }
     print "UPDATED=" now
 }' "$CSV" > "$OUT"

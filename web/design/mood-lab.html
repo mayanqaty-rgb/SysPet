@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Mood Lab</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html" class="active">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Mood Lab</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot warm"></span>mood preview</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;align-items:flex-end;justify-content:space-between">
+    <div><p class="k">Explore all 7 moods &middot; web/index.html</p>
+      <p class="t" style="font-size:18px">Seven moods, one rule each.</p></div>
+    <div class="row" style="align-items:center;gap:10px">
+      <span class="pill">scared &rsaquo; worried &rsaquo; sleeping &rsaquo; feverish &rsaquo; hungry &rsaquo; tired &rsaquo; happy</span>
+      <span class="btn on" id="returnLive" style="cursor:pointer">Return to Live Mood</span></div>
+  </div>
+  <div class="card tight" style="flex:none;display:flex;align-items:center;gap:16px">
+    <span class="mood-number">preview</span>
+    <div><span class="metric-label">now showing</span>
+      <span id="nowMood" style="font-size:13px;font-weight:600;margin-left:10px">Happy</span>
+      <span id="nowDesc" style="font-size:11.5px;color:var(--muted);margin-left:10px">Everything is below warning levels.</span></div>
+    <span class="note" style="margin-left:auto">click a mood to preview your character&rsquo;s expression</span>
+  </div>
+  <div class="mood-grid" style="flex:1;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr">
+    <div class="card mood-card sel" data-mood="happy" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">01</span>
+        <span class="pill">default</span></div>
+      <div class="pic"><img src="assets/fatosa-happy.webp" alt="Youssef, happy"></div>
+      <h3>Happy</h3>
+      <p>Everything is below warning levels.</p>
+    </div><div class="card mood-card" data-mood="tired" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">02</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-tired.webp" alt="Youssef, tired"></div>
+      <h3>Tired</h3>
+      <p>CPU usage or system load is high.</p>
+    </div><div class="card mood-card" data-mood="hungry" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">03</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-hungry.webp" alt="Youssef, hungry"></div>
+      <h3>Hungry</h3>
+      <p>Available disk space is low.</p>
+    </div><div class="card mood-card" data-mood="feverish" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">04</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-feverish.webp" alt="Youssef, feverish"></div>
+      <h3>Feverish</h3>
+      <p>High CPU activity or temperature detected.</p>
+    </div><div class="card mood-card" data-mood="scared" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">05</span>
+        <span class="pill">guard dog</span></div>
+      <div class="pic"><img src="assets/fatosa-scared.webp" alt="Youssef, scared"></div>
+      <h3>Scared</h3>
+      <p>A security event was detected.</p>
+    </div><div class="card mood-card" data-mood="worried" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">06</span>
+        <span class="pill">brain</span></div>
+      <div class="pic"><img src="assets/fatosa-worried.webp" alt="Youssef, worried"></div>
+      <h3>Worried</h3>
+      <p>The Brain predicts possible trouble.</p>
+    </div><div class="card mood-card" data-mood="sleeping" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">07</span>
+        <span class="pill">the face</span></div>
+      <div class="pic"><img src="assets/fatosa-sleeping.webp" alt="Youssef, sleeping"></div>
+      <h3>Sleeping</h3>
+      <p>System activity has remained low.</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Mood Lab: the live mood, plus click-to-preview over the seven faces. */
+(function () {
+  var REFRESH = 5000;
+  var live = null;
+  var previewing = false;
+  function $(id) { return document.getElementById(id); }
+  function cards() { return Array.prototype.slice.call(document.querySelectorAll('.mood-card')); }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+  function select(mood) {
+    cards().forEach(function (card) {
+      if (card.getAttribute('data-mood') === mood) { card.classList.add('sel'); }
+      else { card.classList.remove('sel'); }
+    });
+  }
+  function showLive() {
+    previewing = false;
+    var mood = live && (live.current_mood || live.senses_mood);
+    if (!mood) { return; }
+    var el = $('nowMood'), desc = $('nowDesc');
+    if (el) { el.textContent = mood; }
+    if (desc) { desc.textContent = (live.mood_reason || 'The face has not written a reason yet.'); }
+    select(String(mood).toLowerCase());
+  }
+  cards().forEach(function (card) {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function () {
+      previewing = true;
+      var mood = card.getAttribute('data-mood');
+      var title = card.querySelector('h3');
+      var line = card.querySelector('p');
+      if ($('nowMood')) { $('nowMood').textContent = title ? title.textContent.trim() : mood; }
+      if ($('nowDesc')) { $('nowDesc').textContent = line ? line.textContent.trim() : ''; }
+      select(mood);
+    });
+  });
+  var back = $('returnLive');
+  if (back) { back.addEventListener('click', showLive); }
+
+  function tick() {
+    fetch('api.php?action=live&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        if (d.success === false) {
+          banner(d.message || 'No senses readings yet.');
+          if ($('nowMood')) { $('nowMood').textContent = 'no data'; }
+          if ($('nowDesc')) { $('nowDesc').textContent = 'state/status.json has not been written yet.'; }
+          select('');
+          return;
+        }
+        clearBanner();
+        live = d;
+        if (!previewing) { showLive(); }
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/mood-lab.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

@@ -41,17 +41,17 @@ BRAIN_STATUS="$(grep -m1 '^STATUS=' "$STATE/brain.txt" 2>/dev/null | cut -d= -f2
 BRAIN_PRED="$(grep -m1 '^PRED_CPU=' "$STATE/brain.txt" 2>/dev/null | cut -d= -f2)"
 BRAIN_REASON="$(grep -m1 '^REASON=' "$STATE/brain.txt" 2>/dev/null | cut -d= -f2-)"
 
-# Sleeping: the last 18 readings all under 15% CPU and spanning at least 3 minutes.
+# Sleeping: the last 40 readings all under 15% CPU and spanning at least 3 minutes.
 SLEEPING=no
 if [ -s "$CSV" ]; then
-    LAST18="$(tail -n 18 "$CSV")"
+    LAST18="$(tail -n 40 "$CSV")"
     ROWS="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20' | wc -l)"
     MAXCPU="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20 && $4+0>m {m=$4+0} END {printf "%.2f", m+0}')"
     T1="$(printf '%s\n' "$LAST18" | awk -F, 'NF>=20 {print $1; exit}')"
     T2="$(printf '%s\n' "$LAST18" | tail -n 1 | awk -F, '{print $1}')"
     S1="$(date -d "$T1" +%s 2>/dev/null)"
     S2="$(date -d "$T2" +%s 2>/dev/null)"
-    if [ "$ROWS" -ge 18 ] && [ -n "$S1" ] && [ -n "$S2" ] && [ $((S2 - S1)) -ge 180 ] \
+    if [ "$ROWS" -ge 40 ] && [ -n "$S1" ] && [ -n "$S2" ] && [ $((S2 - S1)) -ge 180 ] && [ $((S2 - S1)) -le 300 ] && [ $(( $(date +%s) - S2 )) -le 30 ] \
         && awk -v m="$MAXCPU" 'BEGIN {exit !(m < 15)}'; then
         SLEEPING=yes
     fi
@@ -80,7 +80,7 @@ elif awk -v z="$ZOMBIES" -v l="$ZOMBIE_LIMIT" 'BEGIN {exit !(z+0 >= l)}'; then
     REASON="There are ${ZOMBIES} zombie processes, over ${ZOMBIE_LIMIT}."
 elif awk -v h="$HIGHCPU" 'BEGIN {exit !(h+0 >= 3)}'; then
     MOOD="Feverish"
-    REASON="No temperature sensor on this VM, and ${HIGHCPU} processes are each using 10% CPU or more."
+    REASON="No temperature sensor on this VM, and ${HIGHCPU} processes are each using 50% CPU or more."
 elif awk -v d="$DISK" -v l="$DISK_LIMIT" 'BEGIN {exit !(d+0 >= l)}'; then
     MOOD="Hungry"
     REASON="Disk is ${DISK}% full, over the ${DISK_LIMIT}% limit."
@@ -101,3 +101,5 @@ fi
 REASON="$(printf '%s' "$REASON" | tr -d '\042\134' | tr '\n' ' ')"
 printf '{"current_mood":"%s","mood_reason":"%s","senses_mood":"%s","senses_cpu":"%s","senses_disk":"%s","senses_time":"%s","brain_status":"%s","brain_pred_cpu":"%s","brain_reason":"%s","guard_status":"%s","updated":"%s"}\n' \
     "$MOOD" "$REASON" "$SENSES_MOOD" "$CPU" "$DISK" "$STAMP" "$BRAIN_STATUS" "$BRAIN_PRED" "$BRAIN_REASON" "$GUARD" "$NOW" > "$OUT"
+# demo
+# demo

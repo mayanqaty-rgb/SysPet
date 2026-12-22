@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · System Reports</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html" class="active">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>System Reports</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>report ready</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="card tight" style="flex:none;display:flex;align-items:center;gap:18px">
+    <span class="mood-number">period</span>
+    <span id="periodLabel" style="font-size:15px;font-weight:600">Last 60 minutes</span>
+    <span class="metric-caption" id="periodRange">23:15 &rarr; 00:15 &middot; 720 readings at 5 seconds</span>
+    <span class="pill ok" id="coverage" style="margin-left:auto">full coverage</span>
+  </div>
+
+  <div class="row" style="flex:none;height:290px">
+    <div class="card" style="flex:1.55;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k" id="rowCount">senses.csv &middot; 720 rows</p><p class="t">CPU and RAM, last hour</p></div>
+        <div class="legend"><span><b style="background:var(--accent)"></b>cpu</span>
+          <span><b style="background:var(--worried)"></b>ram</span></div></div>
+      <div style="margin-top:10px"><svg class="chart" style="height:180px" viewBox="0 0 520 120" preserveAspectRatio="none"><line x1="0" y1="87.5" x2="520" y2="87.5" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="61.0" x2="520" y2="61.0" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="34.5" x2="520" y2="34.5" stroke="#221f1b" stroke-width="1"/><polyline id="ramLine" points="4.0,52.5 30.9,50.4 57.9,51.5 84.8,48.3 111.8,49.3 138.7,47.2 165.7,50.4 192.6,46.2 219.6,48.3 246.5,49.3 273.5,47.2 300.4,48.3 327.4,45.1 354.3,47.2 381.3,49.3 408.2,48.3 435.2,50.4 462.1,47.2 489.1,49.3 516.0,48.3" fill="none" stroke="#5f9fd0" stroke-width="1.4" opacity=".85"/><polyline id="cpuLine" points="4.0,86.4 30.9,81.1 57.9,84.3 84.8,78.0 111.8,82.2 138.7,75.8 165.7,79.0 192.6,73.7 219.6,78.0 246.5,81.1 273.5,76.9 300.4,80.1 327.4,74.8 354.3,78.0 381.3,82.2 408.2,79.0 435.2,81.1 462.1,76.9 489.1,80.1 516.0,78.0" fill="none" stroke="#e97448" stroke-width="1.6"/></svg></div>
+      <p class="note" id="chartNote" style="margin-top:auto">23:15 &rarr; 00:15 &middot; cpu 34.2% average &middot; ram 61.4% average &middot; peak cpu 47.9% &middot; all values derived from the csv</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="row" style="flex:1">
+        <div class="card tight metric"><span class="metric-label">CPU average</span>
+          <div class="num sm"><span id="cpuAvg">34.2</span><span class="unit">%</span></div>
+          <p class="metric-caption" id="cpuPeak">peak 47.9%</p></div>
+        <div class="card tight metric"><span class="metric-label">RAM average</span>
+          <div class="num sm"><span id="ramAvg">61.4</span><span class="unit">%</span></div>
+          <p class="metric-caption" id="ramPeak">peak 68.2%</p></div>
+      </div>
+      <div class="row" style="flex:1">
+        <div class="card tight metric"><span class="metric-label">Disk used</span>
+          <div class="num sm"><span id="diskUsed">87.2</span><span class="unit">%</span></div>
+          <p class="metric-caption" id="diskLimit">limit 90%</p></div>
+        <div class="card tight metric"><span class="metric-label">Alerts raised</span>
+          <div class="num sm" id="alertCount">1</div>
+          <p class="metric-caption" id="alertCap">disk warning, cleared</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.2">
+      <p class="k" id="moodSource">state/mood-history.csv</p>
+      <p class="t">Mood changes in the period</p>
+      <div id="moodList"><div class="info-row"><span>00:12:10</span><strong>Happy</strong></div>
+      <div class="info-row"><span>00:09:48</span><strong>Tired</strong></div>
+      <div class="info-row"><span>00:06:31</span><strong>Happy</strong></div>
+      <div class="info-row"><span>00:02:15</span><strong>Hungry</strong></div>
+      <div class="info-row"><span>23:58:40</span><strong>Happy</strong></div>
+      <div class="info-row"><span>23:41:02</span><strong>Sleeping</strong></div>
+      <div class="info-row"><span>23:38:55</span><strong>Happy</strong></div>
+      <div class="info-row"><span>23:20:31</span><strong>Tired</strong></div>
+      <div class="info-row"><span>23:16:09</span><strong>Happy</strong></div></div>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">network_rx_bytes &middot; network_tx_bytes</p>
+      <p class="t">Data transfer</p>
+      <div class="row" style="gap:30px;margin-top:14px">
+        <div><p class="metric-label">received</p><div class="num sm"><span id="rxTotal">412</span><span class="unit" id="rxUnit">MB</span></div></div>
+        <div><p class="metric-label">sent</p><div class="num sm"><span id="txTotal">88</span><span class="unit" id="txUnit">MB</span></div></div>
+      </div>
+      <p class="note" id="netNote" style="margin-top:16px">bytes counted over the period, from the csv</p>
+      <div class="info-row" style="margin-top:14px"><span>Interface</span><strong id="ifCount">eth0</strong></div>
+      <div class="info-row"><span>Rate now</span><strong id="rateNow">1.4 MB/s down</strong></div>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">alerts.log &middot; with hysteresis</p>
+      <p class="t">What fired</p>
+      <div class="info-row"><span>Disk</span><strong id="firedDisk">warning at 90%</strong></div>
+      <div class="info-row"><span>CPU</span><strong id="firedCpu">no alert</strong></div>
+      <div class="info-row"><span>RAM</span><strong id="firedRam">no alert</strong></div>
+      <div class="info-row"><span>Swap</span><strong id="firedSwap">no alert</strong></div>
+      <div class="info-row"><span>Zombies</span><strong id="firedZombies">no alert</strong></div>
+      <div class="info-row"><span>Temperature</span><strong id="firedTemp" style="color:var(--dim)">no sensor</strong></div>
+      <p class="note" style="margin-top:14px">a metric must stay over for 3 readings before it fires</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for System Reports, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  var MINUTES = 60;
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fixed(v, d) { var n = num(v); return n === null ? null : n.toFixed(d); }
+  function y(cpu) { return Math.max(2, Math.min(118, 114 - 1.06 * cpu)).toFixed(1); }
+  function bytes(value) {
+    var n = num(value);
+    if (n === null) { return ['\u2014', '']; }
+    if (n >= 1073741824) { return [(n / 1073741824).toFixed(1), 'GB']; }
+    if (n >= 1048576) { return [(n / 1048576).toFixed(1), 'MB']; }
+    return [(n / 1024).toFixed(0), 'KB']; }
+  function rate(bps) {
+    var n = num(bps);
+    if (n === null) { return null; }
+    if (n >= 1048576) { return (n / 1048576).toFixed(1) + ' MB/s'; }
+    if (n >= 1024) { return (n / 1024).toFixed(1) + ' KB/s'; }
+    return n + ' B/s'; }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function draw(id, series, field) {
+    var line = $(id);
+    if (!line || !series || series.length < 2) { return; }
+    var points = [];
+    series.forEach(function (point, index) {
+      var value = num(point[field]);
+      if (value === null) { return; }
+      var x = 4 + index * (512 / (series.length - 1));
+      points.push(x.toFixed(1) + ',' + y(value));
+    });
+    if (points.length > 1) { line.setAttribute('points', points.join(' ')); }
+  }
+
+  function fired(metric, unit, alerts) {
+    var last = (alerts.by_metric || {})[metric] || null;
+    var warned = (alerts.warnings || []).filter(function (w) { return w.metric === metric; });
+    if (warned.length === 0) { return 'no alert'; }
+    var threshold = warned[warned.length - 1].threshold;
+    var text = 'warning at ' + threshold + unit;
+    if (last && last.status === 'RECOVERY') { text += ', cleared'; }
+    return text;
+  }
+
+  function blank(message) {
+    banner(message || 'No readings in the period yet.');
+    ['cpuAvg', 'ramAvg', 'diskUsed', 'alertCount', 'rxTotal', 'txTotal'].forEach(function (id) { txt(id, '\u2014'); });
+    txt('cpuPeak', 'peak \u2014'); txt('ramPeak', 'peak \u2014');
+    txt('periodRange', 'no readings at 5 seconds yet');
+    txt('chartNote', 'collector/data/senses.csv has no rows yet');
+    txt('rowCount', 'senses.csv \u00b7 0 rows');
+    txt('rateNow', 'no reading'); txt('ifCount', 'not recorded');
+    txt('diskLimit', 'limit \u2014'); txt('alertCap', 'no alerts');
+    txt('firedDisk', 'no alert'); txt('firedCpu', 'no alert'); txt('firedRam', 'no alert');
+    txt('firedSwap', 'no alert'); txt('firedZombies', 'no alert'); txt('firedTemp', 'no sensor');
+    var cov = $('coverage'); if (cov) { cov.textContent = 'no data'; cov.className = 'pill'; }
+    ['cpuLine', 'ramLine'].forEach(function (id) { var el = $(id); if (el) { el.setAttribute('points', ''); } });
+    var list = $('moodList');
+    if (list) {
+      list.innerHTML = '';
+      var row = document.createElement('div');
+      row.className = 'info-row';
+      var span = document.createElement('span');
+      span.textContent = 'no mood history';
+      var strong = document.createElement('strong');
+      strong.textContent = '\u2014';
+      row.appendChild(span); row.appendChild(strong);
+      list.appendChild(row);
+    }
+  }
+
+  function apply(d) {
+    if (!d.known) {
+      blank(d.message);
+      return;
+    }
+    clearBanner();
+    var p = d.period || {};
+    txt('periodLabel', 'Last ' + (p.minutes || MINUTES) + ' minutes');
+    txt('rowCount', 'senses.csv \u00b7 ' + (p.readings || 0) + ' rows');
+    txt('periodRange', (p.from_clock || '--:--') + ' \u2192 ' + (p.to_clock || '--:--')
+      + ' \u00b7 ' + (p.readings || 0) + ' readings at 5 seconds');
+    var cov = $('coverage');
+    if (cov) {
+      cov.textContent = p.coverage_label || 'no data';
+      cov.className = 'pill ' + (p.coverage_pct !== null && p.coverage_pct >= 95 ? 'ok' : 'hot');
+    }
+
+    draw('cpuLine', d.series, 'cpu');
+    draw('ramLine', d.series, 'ram');
+
+    var cpu = d.cpu || {}, ram = d.ram || {}, disk = d.disk || {};
+    txt('cpuAvg', fixed(cpu.avg, 1) || '\u2014');
+    txt('cpuPeak', 'peak ' + (fixed(cpu.peak, 1) || '\u2014') + '%');
+    txt('ramAvg', fixed(ram.avg, 1) || '\u2014');
+    txt('ramPeak', 'peak ' + (fixed(ram.peak, 1) || '\u2014') + '%');
+    txt('diskUsed', fixed(disk.last, 1) || '\u2014');
+    txt('diskLimit', 'limit ' + (disk.limit || '?') + '%');
+
+    var alerts = d.alerts || {};
+    txt('alertCount', String(alerts.count === undefined ? '\u2014' : alerts.count));
+    var last = (alerts.warnings && alerts.warnings.length) ? alerts.warnings[alerts.warnings.length - 1] : null;
+    txt('alertCap', last ? (last.metric + ' warning, ' + (alerts.recoveries && alerts.recoveries.length ? 'cleared' : 'still open')) : 'none in the period');
+
+    var note = (p.from_clock || '--:--') + ' \u2192 ' + (p.to_clock || '--:--')
+      + ' \u00b7 cpu ' + (fixed(cpu.avg, 1) || '\u2014') + '% average'
+      + ' \u00b7 ram ' + (fixed(ram.avg, 1) || '\u2014') + '% average'
+      + ' \u00b7 peak cpu ' + (fixed(cpu.peak, 1) || '\u2014') + '%';
+    if (d.worst_day) { note += ' \u00b7 worst day ' + d.worst_day.weekday + ' (' + d.worst_day.cpu_avg + '% cpu average)'; }
+    note += ' \u00b7 all values derived from the csv';
+    txt('chartNote', note);
+    txt('moodSource', d.mood_source || 'state/mood-history.csv');
+
+    var list = $('moodList');
+    if (list) {
+      list.innerHTML = '';
+      var moods = (d.moods || []).slice(0, 9);
+      if (moods.length === 0) {
+        var empty = document.createElement('div');
+        empty.className = 'info-row';
+        var span = document.createElement('span');
+        span.textContent = 'no mood changes';
+        var strong = document.createElement('strong');
+        strong.textContent = '\u2014';
+        empty.appendChild(span); empty.appendChild(strong);
+        list.appendChild(empty);
+      }
+      moods.forEach(function (change) {
+        var row = document.createElement('div');
+        row.className = 'info-row';
+        var time = document.createElement('span');
+        time.textContent = change.clock || String(change.timestamp || '').slice(11, 19);
+        var mood = document.createElement('strong');
+        mood.textContent = change.mood;
+        row.appendChild(time); row.appendChild(mood);
+        list.appendChild(row);
+      });
+    }
+
+    var net = d.network || {};
+    var rx = bytes(net.rx_bytes), tx = bytes(net.tx_bytes);
+    txt('rxTotal', rx[0]); txt('rxUnit', rx[1]);
+    txt('txTotal', tx[0]); txt('txUnit', tx[1]);
+    txt('netNote', 'bytes counted over the period, from the csv');
+    txt('ifCount', net.interfaces !== null && net.interfaces !== undefined ? net.interfaces + ' interface' + (net.interfaces === 1 ? '' : 's') : 'not recorded');
+    txt('rateNow', rate(net.rate_down_bps) ? rate(net.rate_down_bps) + ' down' : 'no reading');
+
+    var byMetric = alerts.by_metric || {};
+    txt('firedDisk', fired('DISK', '%', alerts));
+    txt('firedCpu', fired('CPU', '%', alerts));
+    txt('firedRam', fired('RAM', '%', alerts));
+    txt('firedSwap', fired('SWAP', '%', alerts));
+    txt('firedZombies', fired('ZOMBIE_PROCESSES', '', alerts));
+    var temp = d.temperature || {};
+    txt('firedTemp', temp.last === null || temp.last === undefined ? 'no sensor' : fired('CPU_TEMPERATURE', ' \u00b0C', alerts));
+  }
+
+  function tick() {
+    fetch('api.php?action=report&minutes=' + MINUTES + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        apply(d);
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/reports.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

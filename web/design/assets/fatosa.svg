@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 600 600"
+     width="600" height="600">
+
+<defs>
+  <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffca82"/>
+    <stop offset="45%" stop-color="#ff852e"/>
+    <stop offset="100%" stop-color="#c94b20"/>
+  </linearGradient>
+
+  <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fffaf0"/>
+    <stop offset="100%" stop-color="#e9d5bd"/>
+  </linearGradient>
+
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#294b79"/>
+    <stop offset="55%" stop-color="#102647"/>
+    <stop offset="100%" stop-color="#061126"/>
+  </linearGradient>
+
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#d1ffff"/>
+    <stop offset="45%" stop-color="#00eaff"/>
+    <stop offset="100%" stop-color="#0878ff"/>
+  </linearGradient>
+
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="5" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+
+  <filter id="soft-shadow">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+</defs>
+
+<!-- Ground shadow -->
+<ellipse cx="300" cy="560" rx="170" ry="22"
+         fill="#00dfff" opacity=".2" filter="url(#soft-shadow)"/>
+
+<!-- Big striped red panda tail -->
+<circle id="mood-aura" cx="300" cy="300" r="270" fill="#57C08A" opacity="0.13"/>
+<circle id="mood-aura-ring" cx="300" cy="300" r="270" fill="none" stroke="#57C08A" stroke-width="6" opacity="0.55"/>
+
+<g id="tail">
+  <path d="M385 420
+           C465 390 555 420 565 490
+           C580 555 515 585 455 555
+           C410 535 390 500 420 475
+           C450 450 485 475 505 510
+           C520 535 550 520 535 485
+           C520 450 460 435 410 465"
+        fill="url(#fur)" stroke="#74331f"
+        stroke-width="14" stroke-linecap="round"/>
+
+  <path d="M420 425 Q475 425 505 455"
+        fill="none" stroke="#73321f"
+        stroke-width="24" stroke-linecap="round"/>
+
+  <path d="M460 460 Q505 475 525 510"
+        fill="none" stroke="#73321f"
+        stroke-width="24" stroke-linecap="round"/>
+
+  <path d="M430 515 Q465 550 500 550"
+        fill="none" stroke="#73321f"
+        stroke-width="23" stroke-linecap="round"/>
+
+  <path d="M440 435 Q475 438 490 450"
+        fill="none" stroke="#ffd09b"
+        stroke-width="5" opacity=".7"/>
+</g>
+
+<!-- Legs -->
+<g id="legs">
+  <path d="M215 470 L205 535 Q205 555 240 558
+           L280 555 L280 485 Z"
+        fill="url(#navy)" stroke="#07142e" stroke-width="10"/>
+
+  <path d="M320 485 L320 555 L360 558
+           Q395 555 395 535 L385 470 Z"
+        fill="url(#navy)" stroke="#07142e" stroke-width="10"/>
+
+  <path d="M195 535 Q235 520 280 540
+           Q295 570 260 578 L210 575
+           Q185 565 195 535"
+        fill="#14294c" stroke="#00dfff" stroke-width="6"/>
+
+  <path d="M320 540 Q365 520 405 535
+           Q415 565 390 575 L340 578
+           Q310 570 320 540"
+        fill="#14294c" stroke="#00dfff" stroke-width="6"/>
+
+  <g fill="url(#cyan)" filter="url(#glow)">
+    <circle cx="240" cy="552" r="6"/>
+    <circle cx="365" cy="552" r="6"/>
+  </g>
+</g>
+
+<!-- Arms -->
+<g id="arms">
+  <path id="left-arm"
+        d="M190 360 Q145 380 145 445
+           Q145 475 175 480
+           Q200 480 210 450 L235 395 Z"
+        fill="url(#fur)" stroke="#74331f" stroke-width="11"/>
+
+  <path id="right-arm"
+        d="M410 360 Q455 380 455 445
+           Q455 475 425 480
+           Q400 480 390 450 L365 395 Z"
+        fill="url(#fur)" stroke="#74331f" stroke-width="11"/>
+
+  <g id="paws">
+    <ellipse cx="170" cy="465" rx="25" ry="19"
+             fill="url(#cream)" stroke="#74331f" stroke-width="6"/>
+    <ellipse cx="430" cy="465" rx="25" ry="19"
+             fill="url(#cream)" stroke="#74331f" stroke-width="6"/>
+  </g>
+</g>
+
+<!-- Futuristic suit -->
+<g id="body">
+  <path d="M185 345
+           Q210 325 255 335
+           L345 335
+           Q390 325 415 355
+           L440 510
+           Q300 565 160 510 Z"
+        fill="url(#navy)" stroke="#061329" stroke-width="13"/>
+
+  <path d="M190 370 Q220 350 250 370
+           L230 440 L175 455 Z"
+        fill="#193b65" stroke="#00dfff" stroke-width="5"/>
+
+  <path d="M410 370 Q380 350 350 370
+           L370 440 L425 455 Z"
+        fill="#193b65" stroke="#00dfff" stroke-width="5"/>
+
+  <path d="M245 355 Q300 380 355 355
+           L345 500 Q300 530 255 500 Z"
+        fill="#102648" stroke="#286d9f" stroke-width="5"/>
+
+  <path d="M195 405 Q300 435 405 405"
+        fill="none" stroke="#00dfff"
+        stroke-width="5" opacity=".8"/>
+
+  <path d="M185 485 Q300 515 415 485"
+        fill="none" stroke="#00bce8"
+        stroke-width="4" opacity=".5"/>
+
+  <!-- Paw emblem -->
+  <g id="paw-emblem" transform="translate(300 445)" filter="url(#glow)">
+    <ellipse cx="0" cy="15" rx="24" ry="20" fill="url(#cyan)"/>
+    <ellipse cx="-24" cy="-12" rx="9" ry="12" fill="url(#cyan)"/>
+    <ellipse cx="-8" cy="-27" rx="9" ry="12" fill="url(#cyan)"/>
+    <ellipse cx="9" cy="-27" rx="9" ry="12" fill="url(#cyan)"/>
+    <ellipse cx="25" cy="-12" rx="9" ry="12" fill="url(#cyan)"/>
+  </g>
+
+  <g fill="url(#cyan)" filter="url(#glow)">
+    <circle cx="210" cy="475" r="6"/>
+    <circle cx="390" cy="475" r="6"/>
+  </g>
+</g>
+
+<!-- Ears -->
+<g id="ears" stroke="#74331f" stroke-width="11">
+  <path d="M145 190 L105 65
+           Q100 35 135 55 L255 150 Z"
+        fill="url(#fur)"/>
+
+  <path d="M455 190 L495 65
+           Q500 35 465 55 L345 150 Z"
+        fill="url(#fur)"/>
+
+  <path d="M145 145 L130 88 L195 145 Z"
+        fill="#f5a0a0" stroke="#ffe1cc" stroke-width="5"/>
+
+  <path d="M455 145 L470 88 L405 145 Z"
+        fill="#f5a0a0" stroke="#ffe1cc" stroke-width="5"/>
+</g>
+
+<!-- Large red panda head -->
+<g id="head">
+  <path d="M115 235
+           C115 115 190 65 300 65
+           C410 65 485 115 485 235
+           C485 345 410 390 300 390
+           C190 390 115 345 115 235 Z"
+        fill="url(#fur)" stroke="#74331f" stroke-width="13"/>
+
+  <!-- Forehead markings -->
+  <path d="M190 120 Q225 90 260 125
+           Q245 150 210 150 Z"
+        fill="url(#cream)"/>
+
+  <path d="M410 120 Q375 90 340 125
+           Q355 150 390 150 Z"
+        fill="url(#cream)"/>
+
+  <!-- Face mask -->
+  <path d="M155 255
+           Q170 195 245 205
+           Q300 185 355 205
+           Q430 195 445 255
+           Q430 340 355 360
+           Q300 380 245 360
+           Q170 340 155 255 Z"
+        fill="url(#cream)"/>
+
+  <!-- Red panda cheek markings -->
+  <g id="cheeks">
+    <path d="M155 235 Q195 220 220 260
+             Q205 315 165 305
+             Q145 280 155 235 Z"
+          fill="#8f432b"/>
+
+    <path d="M445 235 Q405 220 380 260
+             Q395 315 435 305
+             Q455 280 445 235 Z"
+          fill="#8f432b"/>
+
+    <path d="M175 255 Q190 250 205 270"
+          fill="none" stroke="#f7b17d"
+          stroke-width="5" opacity=".8"/>
+
+    <path d="M425 255 Q410 250 395 270"
+          fill="none" stroke="#f7b17d"
+          stroke-width="5" opacity=".8"/>
+  </g>
+
+  <!-- Blush -->
+  <g fill="#ef9c91" opacity=".65">
+    <ellipse cx="205" cy="315" rx="22" ry="10"/>
+    <ellipse cx="395" cy="315" rx="22" ry="10"/>
+  </g>
+
+  <!-- Eyebrows -->
+  <g id="eyebrows" fill="none" stroke="#71351f"
+     stroke-width="9" stroke-linecap="round">
+    <path id="left-brow" d="M205 190 Q235 175 265 192"/>
+    <path id="right-brow" d="M335 192 Q365 175 395 190"/>
+  </g>
+
+  <!-- Eyes -->
+  <g id="eyes">
+    <ellipse id="left-eye" cx="235" cy="245"
+             rx="34" ry="40" fill="#17151a"/>
+    <ellipse id="right-eye" cx="365" cy="245"
+             rx="34" ry="40" fill="#17151a"/>
+
+    <g fill="#ffffff" id="eye-highlights">
+      <ellipse cx="245" cy="231" rx="12" ry="14"/>
+      <ellipse cx="375" cy="231" rx="12" ry="14"/>
+    </g>
+
+    <g fill="#a6faff">
+      <ellipse cx="225" cy="257" rx="6" ry="7"/>
+      <ellipse cx="355" cy="257" rx="6" ry="7"/>
+    </g>
+  </g>
+
+  <!-- Nose -->
+  <path id="nose"
+        d="M285 285 Q300 268 315 285
+           Q312 302 300 303
+           Q288 302 285 285"
+        fill="#30202a"/>
+
+  <!-- Mouth -->
+  <g id="mouth">
+    <path id="smile"
+          d="M300 302
+             Q270 330 248 303
+             M300 302
+             Q330 330 352 303"
+          fill="none" stroke="#48252a"
+          stroke-width="8" stroke-linecap="round"/>
+
+    <path d="M272 320 Q300 355 328 320
+             Q300 344 272 320"
+          fill="#f47789"/>
+  </g>
+
+  <!-- Whisker dots -->
+  <g fill="#ad8d7c">
+    <circle cx="210" cy="300" r="4"/>
+    <circle cx="225" cy="310" r="4"/>
+    <circle cx="390" cy="300" r="4"/>
+    <circle cx="375" cy="310" r="4"/>
+  </g>
+</g>
+
+<!-- Big cyan headphones -->
+<g id="headphones" filter="url(#glow)">
+  <path d="M155 215 C145 45 455 45 445 215"
+        fill="none" stroke="#07152e" stroke-width="29"/>
+
+  <path d="M155 215 C145 45 455 45 445 215"
+        fill="none" stroke="url(#cyan)" stroke-width="12"/>
+
+  <g id="left-earcup">
+    <rect x="105" y="185" width="88" height="125"
+          rx="32" fill="url(#navy)"
+          stroke="url(#cyan)" stroke-width="10"/>
+    <rect x="123" y="207" width="52" height="80"
+          rx="22" fill="url(#cyan)"/>
+    <rect x="138" y="222" width="22" height="50"
+          rx="11" fill="#06234b"/>
+  </g>
+
+  <g id="right-earcup">
+    <rect x="407" y="185" width="88" height="125"
+          rx="32" fill="url(#navy)"
+          stroke="url(#cyan)" stroke-width="10"/>
+    <rect x="425" y="207" width="52" height="80"
+          rx="22" fill="url(#cyan)"/>
+    <rect x="440" y="222" width="22" height="50"
+          rx="11" fill="#06234b"/>
+  </g>
+</g>
+
+<!-- Decorative lights -->
+<g fill="#aaffff" filter="url(#glow)">
+  <circle cx="300" cy="42" r="6"/>
+  <circle cx="85" cy="350" r="5"/>
+  <circle cx="515" cy="350" r="5"/>
+  <circle cx="300" cy="390" r="4"/>
+</g>
+
+
+<!-- One prop per mood. Hidden by default so the file still renders on its own;
+     the page shows the matching one from CSS. -->
+<g id="props-happy" display="none">
+  <text x="24" y="128" font-size="84" font-family="monospace" fill="#57C08A">+</text>
+  <text x="576" y="104" font-size="60" font-family="monospace" text-anchor="end" fill="#57C08A">+</text>
+</g>
+<g id="props-tired" display="none">
+  <path d="M566 158 C554 140 574 128 562 108" fill="none" stroke="#E5B45E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M596 152 C584 134 604 122 592 100" fill="none" stroke="#E5B45E" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="props-hungry" display="none">
+  <path d="M430 498 Q500 568 570 498" fill="none" stroke="#E97448" stroke-width="12" stroke-linecap="round"/>
+  <text x="432" y="590" font-size="56" font-family="monospace" fill="#E97448">...</text>
+</g>
+<g id="props-feverish" display="none">
+  <path d="M470 150 q22 -28 0 -56 q-22 -28 0 -56" fill="none" stroke="#E2705A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M516 160 q22 -28 0 -56 q-22 -28 0 -56" fill="none" stroke="#E2705A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M562 150 q22 -28 0 -56 q-22 -28 0 -56" fill="none" stroke="#E2705A" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="props-scared" display="none">
+  <text x="14" y="152" font-size="92" font-family="monospace" font-weight="bold" fill="#9C7BD6">!</text>
+  <text x="586" y="152" font-size="92" font-family="monospace" font-weight="bold" text-anchor="end" fill="#9C7BD6">!</text>
+</g>
+<g id="props-worried" display="none">
+  <text x="586" y="162" font-size="88" font-family="monospace" font-weight="bold" text-anchor="end" fill="#7FB3F2">?</text>
+</g>
+<g id="props-sleeping" display="none">
+  <text x="586" y="152" font-size="76" font-family="monospace" text-anchor="end" fill="#8FA6C9">Z</text>
+  <text x="586" y="82" font-size="48" font-family="monospace" text-anchor="end" fill="#8FA6C9">z</text>
+</g>
+</svg>

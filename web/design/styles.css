@@ -1,0 +1,476 @@
+/* SysPet · Fatosa design set — shared stylesheet
+   One visual language for the nine screens. */
+
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf) format('truetype');font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:JBMono;src:url(assets/fonts/JetBrainsMono.ttf) format('truetype');font-weight:100 800;font-style:normal;font-display:block}
+
+:root{
+  --bg:#0b0a09; --panel:#141210; --panel2:#1c1a16; --line:#2a2822; --line2:#3a372f;
+  --ink:#efeae0; --muted:#a9a297; --dim:#6f695f; --accent:#e97448;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:JBMono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --happy:#e0b25a; --tired:#9a9284; --hungry:#d98a4a; --feverish:#cf5a4a;
+  --scared:#a180d6; --worried:#5f9fd0; --sleeping:#6f909b;
+  --ok:#8fb37a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#070706}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 0}
+a{text-decoration:none;color:inherit}
+
+/* ---------- page frame ---------- */
+.screen{
+  width:1440px;height:1024px;flex:none;position:relative;overflow:hidden;
+  background:radial-gradient(1200px 700px at 62% -18%,#191613 0%,var(--bg) 58%);
+  display:flex;font-size:13px;line-height:1.45;
+}
+.screen.no-sidebar{display:block}
+
+/* ---------- sidebar ---------- */
+.sidebar{width:238px;flex:none;border-right:1px solid var(--line);background:#0d0c0a;
+  padding:26px 20px 20px;display:flex;flex-direction:column}
+.brand{padding:0 6px 22px;border-bottom:1px solid var(--line)}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:.01em}
+.brand-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--dim);margin-top:5px}
+.nav{display:flex;flex-direction:column;gap:2px;padding:16px 0 0}
+.nav a{font-size:12.5px;color:var(--muted);padding:7px 10px;border-radius:5px;position:relative;
+  transition:color .15s,background .15s}
+.nav a.active{color:var(--ink);background:#181613}
+.nav a.active:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
+  background:var(--accent);border-radius:2px}
+.nav .section-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--dim);padding:16px 10px 6px}
+.sidebar-footer{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:7px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block;flex:none;
+  box-shadow:0 0 8px rgba(143,179,122,.55)}
+.dot.warm{background:var(--accent);box-shadow:0 0 8px rgba(233,116,72,.5)}
+
+/* ---------- main column ---------- */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:62px;flex:none;padding:0 32px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line)}
+.topbar-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--dim);margin:0}
+.topbar h1{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:3px 0 0}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.mode-indicator{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:7px}
+.profile-icon{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:flex;
+  align-items:center;justify-content:center;font-size:12px;background:#181613}
+.content{flex:1;min-height:0;padding:22px 32px;display:flex;flex-direction:column;gap:13px}
+.footer{height:38px;flex:none;border-top:1px solid var(--line);padding:0 32px;display:flex;
+  align-items:center;justify-content:space-between;font-family:var(--mono);font-size:8px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- atoms ---------- */
+.k{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  margin:0}
+.t{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:5px 0 0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:13px;padding:16px 18px;position:relative;overflow:hidden}
+.card.tight{padding:14px 16px}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+.row{display:flex;gap:13px;min-height:0}
+.col{display:flex;flex-direction:column;gap:13px;min-height:0}
+.pill{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;
+  border:1px solid var(--line2);border-radius:3px;padding:3px 7px;color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#3d4a34}
+.pill.hot{color:var(--accent);border-color:#55372b}
+.pill.blue{color:var(--worried);border-color:#2f4354}
+.pill.solid{background:var(--accent);color:#0b0a09;border-color:var(--accent)}
+.btn{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  background:#1c1a16;border:1px solid var(--line2);border-radius:4px;padding:7px 11px;white-space:nowrap}
+.btn.on{color:#0b0a09;background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.num{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.num.sm{font-size:22px}
+.unit{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.04em;vertical-align:.34em;margin-left:2px}
+.track{height:3px;background:#2b2923;border-radius:2px;overflow:hidden}
+.track .fill{height:100%;background:var(--accent);border-radius:2px}
+.track .fill.cool{background:var(--worried)}
+.note{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0}
+
+/* ---------- welcome / pet ---------- */
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.welcome h2{font-size:22px;font-weight:600;letter-spacing:-.025em;margin:4px 0 0}
+.welcome-line{font-size:12.5px;color:var(--muted);margin:6px 0 0;max-width:520px}
+
+.pet-card{display:flex;align-items:stretch;gap:0;padding:0}
+.pet-glow{position:absolute;right:2%;top:-10%;width:46%;height:118%;
+  background:radial-gradient(closest-side,var(--glow),transparent 72%);filter:blur(50px);opacity:.42}
+.pet-info{position:relative;z-index:2;padding:20px 24px;display:flex;flex-direction:column;
+  justify-content:center;gap:6px;flex:1;min-width:0;overflow:hidden}
+.mood-big{font-size:40px;font-weight:600;letter-spacing:-.035em;margin:0;line-height:1}
+.mood-desc{font-size:12.5px;color:var(--muted);margin:0}
+.pet-msg{font-size:12.5px;color:var(--ink);opacity:.9;margin:2px 0 0;font-style:italic}
+.ascii{font-family:var(--mono);font-size:8px;line-height:1.02;color:#8a8378;margin:2px 0 0;
+  white-space:pre;flex:none}
+.pet-stage{position:relative;z-index:2;width:40%;display:flex;align-items:flex-end;justify-content:center;
+  padding:16px 20px 16px}
+.pet-stage img{height:100%;width:auto;max-width:100%;object-fit:contain;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- metrics ---------- */
+.metric{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.metric-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.metric-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim)}
+.metric-caption{font-size:11px;color:var(--dim);margin:0}
+
+/* ---------- mood history strip ---------- */
+.strip{display:flex;gap:0;height:26px;border-radius:3px;overflow:hidden}
+.strip i{display:block;height:100%;flex:1;opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:9px;font-family:var(--mono);font-size:7.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend b{width:5px;height:5px;border-radius:50%;display:block}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  text-align:right;font-weight:400;padding:0 0 6px}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:right;padding:4px 0;
+  border-top:1px solid #221f1b}
+td.hi{color:var(--ink)}
+
+/* ---------- alerts ---------- */
+.alert-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid #221f1b}
+.alert-item:first-child{border-top:0}
+.alert-dot{width:5px;height:5px;border-radius:50%;margin-top:6px;flex:none;background:var(--worried)}
+.alert-title{font-size:11.5px;color:var(--ink);margin:0}
+.alert-msg{font-size:10.5px;color:var(--dim);margin:2px 0 0}
+.alert-time{font-family:var(--mono);font-size:7.5px;color:var(--dim);letter-spacing:.1em;margin-left:auto;
+  white-space:nowrap;padding-top:2px}
+
+/* ---------- chart ---------- */
+.chart{width:100%;display:block}
+.xaxis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7.5px;
+  letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+
+/* ---------- mood lab cards ---------- */
+.mood-grid{display:grid;gap:12px;min-height:0}
+.mood-card{padding:13px 14px;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden}
+.mood-card .top{display:flex;align-items:center;justify-content:space-between}
+.mood-number{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--dim)}
+.mood-card .pic{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.mood-card .pic:before{content:"";position:absolute;inset:-10% 12% 6%;
+  background:radial-gradient(closest-side,var(--glow),transparent 72%);filter:blur(26px);opacity:.28}
+.mood-card .pic img{position:relative;z-index:1;height:100%;width:auto;max-height:100%;object-fit:contain}
+.mood-card h3{font-size:14px;font-weight:600;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.mood-card h3 .e{font-size:12px;filter:saturate(.7)}
+.mood-card p{font-size:10.5px;color:var(--dim);margin:0;line-height:1.4}
+.mood-card .btn{align-self:flex-start;padding:5px 9px;font-size:8px}
+.mood-card.sel{border-color:#5a4032;box-shadow:inset 0 0 0 1px rgba(233,116,72,.18)}
+
+/* ---------- achievements ---------- */
+.badge{display:flex;flex-direction:column;gap:6px;padding:13px 14px}
+.badge .ico{font-size:15px;line-height:1;opacity:.9}
+.badge h4{font-size:12px;font-weight:600;margin:0}
+.badge p{font-size:10px;color:var(--dim);margin:0;line-height:1.35;flex:1}
+.badge.locked{opacity:.52}
+
+/* ---------- settings ---------- */
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:11px 0;border-top:1px solid #221f1b}
+.setting-row:first-child{border-top:0}
+.setting-row h4{font-size:12px;font-weight:550;margin:0}
+.setting-row p{font-size:10.5px;color:var(--dim);margin:3px 0 0}
+.switch{width:34px;height:18px;border-radius:10px;background:#2f2c26;border:1px solid var(--line2);
+  position:relative;flex:none}
+.switch.on{background:var(--accent);border-color:var(--accent)}
+.switch i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8a8479}
+.switch.on i{left:auto;right:2px;background:#0b0a09}
+.select{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);background:#1c1a16;
+  border:1px solid var(--line2);border-radius:4px;padding:6px 9px}
+.info-row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #221f1b;
+  font-size:11px}
+.info-row:first-child{border-top:0}
+.info-row span{color:var(--dim);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+  text-transform:uppercase}
+.info-row strong{font-weight:500;color:var(--ink)}
+
+/* ---------- print ---------- */
+@page{size:1440px 1024px;margin:0}
+@media print{
+  html,body{background:#0b0a09;padding:0;gap:0;display:block}
+  .screen{break-after:page;page-break-after:always}
+  .sheet:last-child .screen{break-after:auto;page-break-after:auto}
+  .float{animation:none}
+}
+
+/* ---------- welcome screen ---------- */
+.screen.no-sidebar{padding:0;display:flex;flex-direction:column}
+.wtop{height:78px;flex:none;padding:0 46px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line)}
+.brandblock .brand-name{font-size:17px;font-weight:600;letter-spacing:.01em}
+.brandblock .brand-sub{margin-top:6px}
+.wtop-right{display:flex;align-items:center;gap:20px}
+.wtop-right .btn{padding:9px 15px;font-size:9px}
+.wbody{flex:1;min-height:0;display:flex;align-items:center;gap:54px;padding:0 46px}
+.well{position:relative;flex:1.02;height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:16px;min-height:0}
+.well img{height:auto;max-height:510px;width:auto;position:relative;z-index:2;
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.6))}
+.wglow{position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(224,178,90,.50),transparent 70%);filter:blur(56px);z-index:1}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--line);z-index:0;left:50%;top:48%;
+  transform:translate(-50%,-50%)}
+.ring.r1{width:400px;height:400px}
+.ring.r2{width:520px;height:520px;border-color:#211f1b}
+.plate{position:relative;z-index:3;display:flex;
+  align-items:center;gap:9px;padding:9px 16px;border:1px solid var(--line2);border-radius:8px;
+  background:rgba(20,18,16,.92)}
+.plate b{font-family:var(--mono);font-size:9px;letter-spacing:.24em;font-weight:500;display:block}
+.plate small{font-family:var(--mono);font-size:7.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--dim);display:block;margin-top:3px}
+.wcopy{flex:1;padding-bottom:20px}
+.wcopy h1{font-size:57px;line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:16px 0 0}
+.wcopy h1 em{color:var(--accent);font-style:normal}
+.wdesc{font-size:13.5px;line-height:1.65;color:var(--muted);max-width:470px;margin:20px 0 0}
+.ready{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);
+  border-radius:4px;padding:8px 12px;margin-top:24px}
+.crew{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);max-width:470px}
+.names{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.names span{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:5px 9px}
+.strip3{flex:none;display:flex;margin:0 46px;border-top:1px solid var(--line)}
+.strip3 .cell{flex:1;padding:14px 0 16px;border-left:1px solid var(--line);padding-left:22px}
+.strip3 .cell:first-child{border-left:0;padding-left:0}
+.strip3 .v{font-size:11.5px;color:var(--muted);margin-top:7px;font-family:var(--mono);letter-spacing:.08em}
+.screen.no-sidebar .footer{padding:0 46px 14px;height:54px;border-top:0}
+
+/* ---------- ring motif ---------- */
+.ringmark{position:relative;border-radius:50%;border:1px solid var(--line2);
+  background:radial-gradient(closest-side,rgba(233,116,72,.13),transparent 72%)}
+.ringmark:before{content:"";position:absolute;inset:17%;border:1px solid #413c33;border-radius:50%}
+.ringmark:after{content:"";position:absolute;inset:37%;border-radius:50%;background:var(--accent);opacity:.55;
+  filter:blur(3px)}
+
+/* ---------- spec set additions (mayanqaty-rgb/SysPet) ---------- */
+.strip4{flex:none;display:flex;margin:0 46px;border-top:1px solid var(--line)}
+.strip4 .cell{flex:1;padding:14px 0 16px;border-left:1px solid var(--line);padding-left:22px}
+.strip4 .cell:first-child{border-left:0;padding-left:0}
+.strip4 .v{font-size:11.5px;color:var(--muted);margin-top:7px;font-family:var(--mono);letter-spacing:.08em}
+.conn{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- fluid layout: 1280x720 and down to about 1100x700 ----------
+   The nine screens were drawn at a fixed 1440x1024. These rules let the same
+   markup fit a smaller screen: the sidebar keeps its width, the main column
+   and the card grids take the space that is left, and the page scrolls
+   instead of clipping when the content is taller than the window. */
+html,body{padding:0;gap:0}
+body{padding:0}
+.screen{width:100%;max-width:1440px;height:auto;min-height:100vh;overflow:visible}
+.screen.no-sidebar{min-height:100vh}
+.main{min-width:0}
+.content{padding:18px 24px;min-height:0}
+.topbar{padding:0 24px}
+.footer{padding:0 24px}
+.content > .row,
+.content > .col > .row{height:auto !important;min-height:0}
+.row{flex-wrap:wrap}
+.col,.card{min-width:0}
+
+/* label/value rows: a long value wraps under its label instead of running over it */
+.info-row{flex-wrap:wrap;gap:2px 12px}
+.info-row span{flex:0 0 auto}
+.info-row strong{min-width:0;text-align:right;overflow-wrap:anywhere}
+
+/* a plain card in a row shares the width; a card with its own flex keeps it */
+.content > .row > .card{flex:1 1 220px}
+
+/* the metric row: five across, then three plus two, then two plus two plus one */
+.content > .row > .card.metric{flex:1 1 calc(20% - 11px);min-width:150px}
+
+/* the pet and the mood pictures need a height once the rows stop being fixed */
+.pet-card{min-height:196px}
+.pet-stage img{height:auto;max-height:200px}
+
+/* the two grids */
+.mood-grid{grid-template-columns:repeat(4,1fr) !important;
+  grid-template-rows:none !important;height:auto !important}
+.mood-card{grid-column:auto !important;min-height:206px}
+.mood-card .pic img{height:auto;max-height:126px}
+.mood-grid.badge-grid{grid-template-columns:repeat(3,1fr) !important;
+  grid-template-rows:none !important;height:auto !important}
+.badge{min-height:126px}
+
+/* the welcome screen */
+.wbody{padding:0 36px;gap:36px}
+.wcopy h1{font-size:46px}
+.well img{max-height:400px}
+.strip4{margin:0 36px}
+
+@media (max-width:1366px){
+  .content > .row > .card.metric{flex:1 1 calc(33.333% - 9px)}
+  .wcopy h1{font-size:40px}
+  .well img{max-height:340px}
+}
+@media (max-width:1150px){
+  .content > .row > .card.metric{flex:1 1 calc(50% - 7px)}
+  .mood-grid{grid-template-columns:repeat(3,1fr) !important}
+  .mood-grid.badge-grid{grid-template-columns:repeat(2,1fr) !important}
+  .content{padding:14px 16px}
+  .topbar,.footer{padding:0 16px}
+  .wbody{padding:0 24px;gap:24px}
+  .strip4{margin:0 24px}
+  .wcopy h1{font-size:34px}
+  .well img{max-height:300px}
+}
+
+/* ==========================================================================
+   Responsive set: one stylesheet from 1440 down to a phone at 390.
+   Wide (1440+) and laptop (1366 / 1280) are handled above. These blocks take
+   it to small laptops, tablets and phones without changing the design
+   language: same palette, type scale and spacing rhythm, only tighter.
+   ========================================================================== */
+
+/* ---------- small laptop and tablet landscape: 1024 and 900 ---------- */
+@media (max-width:1024px){
+  .sidebar{width:200px;padding:20px 14px 16px}
+  .brand{padding:0 4px 16px}
+  .nav a{font-size:12px;padding:6px 8px}
+  .nav .section-label{padding:14px 8px 5px}
+  .content{padding:16px 18px;gap:11px}
+  .topbar{height:56px;padding:0 18px}
+  .footer{padding:0 18px}
+  .pet-stage{width:34%;padding:12px 14px}
+  .pet-stage img{max-height:176px}
+  .mood-big{font-size:34px}
+  .num{font-size:30px}
+  .mood-grid{grid-template-columns:repeat(2,1fr) !important}
+  .mood-grid.badge-grid{grid-template-columns:repeat(2,1fr) !important}
+  .mood-card{min-height:188px}
+  .wcopy h1{font-size:36px}
+  .well img{max-height:320px}
+}
+
+@media (max-width:900px){
+  .sidebar{width:176px;padding:16px 12px 14px}
+  .brand-name{font-size:14px}
+  .brand-sub{font-size:8px;letter-spacing:.12em}
+  .nav a{font-size:11.5px;padding:6px 7px}
+  .nav .section-label{padding:12px 8px 4px;font-size:8px;letter-spacing:.18em}
+  .sidebar-footer{font-size:8px;letter-spacing:.12em;padding:10px 8px 0}
+  .content{padding:14px 14px;gap:10px}
+  .topbar{padding:0 14px}
+  .footer{padding:0 14px}
+  .pet-card{min-height:172px}
+  .pet-stage{width:32%;padding:10px 12px}
+  .pet-stage img{max-height:150px}
+  .mood-big{font-size:30px}
+  .wbody{gap:24px;padding:0 20px}
+  .wcopy h1{font-size:30px}
+  .well img{max-height:280px}
+  .strip4{margin:0 20px}
+}
+
+/* ---------- tablet portrait and narrow: 768 and below ----------
+   The sidebar turns into a top bar with the nav wrapping under the brand. */
+@media (max-width:768px){
+  .screen{flex-direction:column;height:auto;min-height:100vh}
+  .sidebar{width:100%;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;
+    gap:8px 14px;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+  .brand{padding:0;border:0;flex:none}
+  .brand-sub{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px;padding:0;flex:1 1 auto;min-width:0}
+  .nav .section-label{display:none}
+  .nav a{font-size:12px;padding:6px 9px}
+  .sidebar-footer{margin:0;padding:0;border:0;font-size:8px}
+  .main{width:100%}
+  .topbar{height:auto;min-height:54px;padding:10px 16px}
+  .content{padding:12px 16px;gap:10px}
+  .footer{height:auto;padding:10px 16px;gap:4px 14px;flex-wrap:wrap}
+  .content > .row > .card,
+  .content > .row > .col{flex:1 1 100% !important;min-width:0}
+  .content > .row > .card.metric{flex:1 1 100% !important}
+  .mood-grid,
+  .mood-grid.badge-grid{grid-template-columns:1fr !important}
+  .mood-card{min-height:170px}
+  .pet-card{flex-direction:column;min-height:0}
+  .pet-info{order:1;padding:16px}
+  .pet-stage{order:2;width:100%;padding:8px 14px 14px}
+  .pet-stage img{max-height:180px}
+  .pet-glow{display:none}
+  .brain-side{width:auto !important;flex:1 1 100% !important}
+  .wbody{flex-direction:column;padding:16px 16px 0;gap:14px;align-items:stretch}
+  .well{order:1;height:auto;min-height:230px}
+  .well img{max-height:240px}
+  .ring.r1{width:280px;height:280px}
+  .ring.r2{width:360px;height:360px}
+  .wcopy{order:2;padding:0}
+  .wcopy h1{font-size:30px}
+  .wdesc{font-size:12.5px;margin-top:14px;max-width:none}
+  .crew{max-width:none;margin-top:18px}
+  .strip4{flex-wrap:wrap;margin:0 16px}
+  .strip4 .cell{flex:1 1 50%;padding:12px 0;border-left:0}
+  .strip4 .cell:nth-child(2n){padding-left:14px}
+  .wtop{height:auto;min-height:64px;padding:10px 16px;gap:10px;flex-wrap:wrap}
+  /* long mono strings must not push the page wider than the screen */
+  .card div{min-width:0}
+  .card p,.card .k,.card .note,.card .t,.info-row strong{overflow-wrap:break-word}
+  /* the CALM card is a wide row at full size; on a narrow screen it stacks */
+  .guard-hero{flex-wrap:wrap;gap:14px !important;align-items:flex-start !important}
+  .guard-hero > div[style*="flex:1"]{flex:1 1 100% !important}
+  /* a row card stacks instead of squeezing its columns to nothing */
+  .card[style*="display:flex"]{flex-wrap:wrap}
+  .brain-hero{gap:16px !important;align-items:flex-start !important}
+  .brain-hero > div[style*="flex:1"]{flex:1 1 100% !important}
+  .pill{white-space:normal}
+  .card.metric{flex:1 1 100% !important}
+  .wglow{width:320px;height:320px}
+  .pet-info{flex:none}
+  .pet-stage img{max-height:220px}
+  .card.tight{flex-wrap:wrap;gap:10px}
+  .card.tight > .note{margin-left:0 !important}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:560px){
+  .sidebar{padding:10px 12px;gap:6px 10px}
+  .nav a{font-size:11.5px;padding:5px 8px}
+  .sidebar-footer{display:none}
+  .topbar{padding:10px 12px}
+  .topbar h1{font-size:17px}
+  .content{padding:10px 12px;gap:9px}
+  .footer{padding:10px 12px;font-size:7.5px;letter-spacing:.12em}
+  .card{padding:13px 14px}
+  .num{font-size:26px}
+  .mood-big{font-size:26px}
+  .t{font-size:14px}
+  .wcopy h1{font-size:26px}
+  .well{min-height:200px}
+  .well img{max-height:200px}
+  .ring.r1{width:220px;height:220px}
+  .ring.r2{width:290px;height:290px}
+  .strip4 .cell{flex:1 1 100%;padding:10px 0}
+  .strip4 .cell:nth-child(2n){padding-left:0}
+  .wtop-right .btn{padding:8px 12px;font-size:8px}
+}
+
+@media (max-width:420px){
+  .brand-name{font-size:15px}
+  .content{padding:10px}
+  .topbar,.footer,.sidebar{padding-left:10px;padding-right:10px}
+  .topbar h1{font-size:16px}
+  /* the status words do not fit beside the title on a phone */
+  .topbar-right .mode-indicator{display:none}
+  .wtop-right .mode-indicator{font-size:0;gap:0}
+  .wcopy h1{font-size:23px}
+  .wdesc{font-size:12px}
+  .num{font-size:24px}
+  .mood-big{font-size:24px}
+  .well{min-height:180px}
+  .well img{max-height:170px}
+  .ring.r2{display:none}
+  .wglow{width:250px;height:250px}
+}

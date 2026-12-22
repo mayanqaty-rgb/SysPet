@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Guard Dog</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html" class="active">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System protection</p><h1>Guard Dog</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot" id="guardDot"></span><span id="guardMode">guard dog calm</span></div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:214px">
+    <div class="card guard-hero" style="flex:1.55;display:flex;align-items:center;gap:26px">
+      <div class="num" id="guardState" style="font-size:46px;color:var(--ok)">CALM</div>
+      <div style="flex:1">
+        <p class="k" id="guardSource">state/guard.txt &middot; written by guard/guard.sh</p>
+        <p class="t" style="margin-top:6px">Four checks, every ten seconds.</p>
+        <p class="metric-caption" style="margin-top:6px">Any hit writes SCARED, which the face turns into
+          the Scared mood before anything else is considered. The baseline is saved after start.sh brings the
+          page up, so the web server port counts as normal.</p>
+      </div>
+      <span class="pill ok" id="guardPill">no events</span>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">guard/hashes_baseline.txt</p>
+      <p class="t">Watched files</p>
+      <div style="margin-top:6px" id="watchedList"><div class="info-row" style="padding:5px 0"><span>web/index.html</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>web/api.php</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>web/mood.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>collector/senses.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>brain/brain.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>guard/guard.sh</span><strong>unchanged</strong></div></div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:none;min-height:236px"><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">01</span><span class="pill ok" id="chk1Pill">clear</span></div>
+      <p class="t" style="margin:0">New listening port</p>
+      <p class="note">ss -tuln</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A port listening now that was not listening when the baseline was saved. The baseline lives in guard/normal.txt.</p>
+      <p class="note" id="chk1Detail" style="color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.5;margin:auto 0 0"></p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">02</span><span class="pill ok" id="chk2Pill">clear</span></div>
+      <p class="t" style="margin:0">Failed logins</p>
+      <p class="note">journalctl</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">Three or more failed logins in the last ten minutes. Needs sudo for the system journal, so it is skipped, not faked, when sudo is not available.</p>
+      <p class="note" id="chk2Detail" style="color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.5;margin:auto 0 0"></p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">03</span><span class="pill ok" id="chk3Pill">clear</span></div>
+      <p class="t" style="margin:0">High-CPU process</p>
+      <p class="note">ps -eo pcpu,comm</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A process at 90% CPU or more that is not a known system or demo tool. The safe list covers bash, ps, php, systemd and the stress tools.</p>
+      <p class="note" id="chk3Detail" style="color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.5;margin:auto 0 0"></p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">04</span><span class="pill ok" id="chk4Pill">clear</span></div>
+      <p class="t" style="margin:0">File integrity</p>
+      <p class="note">sha256sum -c</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A watched file that no longer matches guard/hashes_baseline.txt. Six files are watched: the page, the api, the mood rule and the three scripts.</p>
+      <p class="note" id="chk4Detail" style="color:var(--muted);letter-spacing:0;text-transform:none;line-height:1.5;margin:auto 0 0"></p>
+    </div></div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.2;display:flex;flex-direction:column">
+      <p class="k">What a hit does</p>
+      <p class="t">From one alert to the Scared face</p>
+      <div class="info-row"><span>1 &middot; guard.sh</span><strong>writes the line to guard.log</strong></div>
+      <div class="info-row"><span>2 &middot; guard.txt</span><strong>becomes SCARED</strong></div>
+      <div class="info-row"><span>3 &middot; mood.sh</span><strong>reads it first, above every other rule</strong></div>
+      <div class="info-row"><span>4 &middot; the page</span><strong>shows the Scared mood within 5 seconds</strong></div>
+      <p class="note" style="margin-top:18px">state/guard.txt after a hit</p>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--accent);margin:6px 0 0">SCARED</p>
+      <p class="note" style="margin-top:auto">run guard.sh --baseline once to record what normal looks like</p>
+    </div>
+    <div class="card" style="flex:1.4;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k" id="guardLogSource">state/guard.log &middot; timestamp|GUARD|message</p>
+          <p class="t">Recent events</p></div>
+        <span class="note" id="lastEvent">last event 2 days ago</span></div>
+      <p id="guardLog" style="font-family:var(--mono);font-size:9.5px;color:var(--muted);margin:12px 0 0;line-height:1.9;white-space:pre-line">
+        2026-12-19 21:04:11|GUARD|new listening port: tcp:0.0.0.0:4444<br>
+        2026-12-19 21:05:02|GUARD|all calm<br>
+        2026-12-19 20:58:30|GUARD|file changed: web/index.html<br>
+        2026-12-19 20:58:41|GUARD|all calm<br>
+        2026-12-18 19:22:07|GUARD|4 failed logins in the last 10 minutes<br>
+        2026-12-18 19:22:19|GUARD|all calm</p>
+      <p class="note" style="margin-top:auto">one line per event, appended by guard.sh</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for the Guard Dog page, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function watchedRow(item) {
+    var row = document.createElement('div');
+    row.className = 'info-row';
+    row.style.padding = '5px 0';
+    var name = document.createElement('span');
+    name.textContent = item.path;
+    var value = document.createElement('strong');
+    value.textContent = item.status === 'unchanged' ? 'unchanged' : (item.status === 'changed' ? 'changed' : 'missing');
+    if (item.status !== 'unchanged') { value.style.color = item.status === 'changed' ? 'var(--feverish)' : 'var(--dim)'; }
+    row.appendChild(name); row.appendChild(value);
+    return row;
+  }
+
+  function apply(d) {
+    var state = d.state;
+    var box = $('guardState');
+    if (box) {
+      box.textContent = state || 'NO DATA';
+      box.style.fontSize = (state || 'NO DATA').length > 5 ? '30px' : '46px';
+      box.style.color = state === 'SCARED' ? 'var(--feverish)' : (state === 'CALM' ? 'var(--ok)' : 'var(--dim)');
+    }
+    var pill = $('guardPill');
+    if (pill) {
+      var current = d.current_hits || 0;
+      if (!d.log_known) { pill.textContent = 'guard log missing'; pill.className = 'pill'; }
+      else if (current === 0) { pill.textContent = 'no events'; pill.className = 'pill ok'; }
+      else { pill.textContent = current + ' event' + (current === 1 ? '' : 's'); pill.className = 'pill hot'; }
+    }
+    txt('guardMode', state === 'SCARED' ? 'guard dog scared' : (state === 'CALM' ? 'guard dog calm' : 'guard dog offline'));
+    var dot = $('guardDot');
+    if (dot) {
+      dot.style.background = state === 'SCARED' ? 'var(--feverish)' : (state === 'CALM' ? 'var(--ok)' : 'var(--dim)');
+    }
+
+    var list = $('watchedList');
+    if (list) {
+      list.innerHTML = '';
+      if (d.watched && d.watched.length) {
+        d.watched.forEach(function (item) { list.appendChild(watchedRow(item)); });
+      } else {
+        list.appendChild(watchedRow({ path: 'guard/hashes_baseline.txt', status: 'missing' }));
+      }
+    }
+
+    var keys = ['chk1', 'chk2', 'chk3', 'chk4'];
+    (d.checks || []).forEach(function (check, index) {
+      var el = $(keys[index] + 'Pill');
+      if (!el) { return; }
+      if (check.status === 'hit') { el.textContent = 'hit'; el.className = 'pill hot'; el.title = check.message || ''; }
+      else if (check.status === 'clear') { el.textContent = 'clear'; el.className = 'pill ok'; el.title = check.message || ''; }
+      else if (check.state === 'skipped') { el.textContent = 'skipped'; el.className = 'pill'; el.title = check.message || 'skipped'; }
+      else { el.textContent = 'unknown'; el.className = 'pill'; el.title = check.message || 'the check has not run yet'; }
+      var detail = $(keys[index] + 'Detail');
+      if (detail) {
+        detail.textContent = check.detail || '';
+        detail.title = check.command ? check.command : '';
+      }
+    });
+
+    var log = $('guardLog');
+    if (log) {
+      if (!d.log || d.log.length === 0) {
+        var logPath = (d.sources && d.sources.guard_log && d.sources.guard_log.found)
+          ? d.sources.guard_log.path : 'state/guard.log';
+        log.textContent = logPath + ' is empty or missing - no event has been recorded yet.';
+      } else {
+        log.textContent = d.log.map(function (entry) { return entry.raw; }).join('\n');
+      }
+    }
+    var src = d.sources || {};
+    txt('guardSource', 'guard state \u00b7 ' + ((src.guard && src.guard.found) ? src.guard.path : 'not written yet'));
+    txt('guardLogSource', 'guard log \u00b7 ' + ((src.guard_log && src.guard_log.found) ? src.guard_log.path : 'not written yet'));
+    txt('lastEvent', d.last_event_age ? 'last event ' + d.last_event_age : (d.log_known ? 'no events recorded' : 'no log yet'));
+  }
+
+  function tick() {
+    fetch('api.php?action=guard&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        if (!d.state_known && !d.log_known) {
+          banner('The Guard Dog has not written state/guard.txt or state/guard.log yet. Run: bash guard/guard.sh --baseline, then start the guard loop.');
+        } else { clearBanner(); }
+        apply(d);
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/security.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

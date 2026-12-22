@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · System Monitoring</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html" class="active">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>System Monitoring</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>live metrics</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;align-items:flex-end;justify-content:space-between">
+    <div><p class="k">collector/senses.sh &middot; every 5 seconds</p>
+      <p class="t" style="font-size:18px">Your system at a glance.</p></div>
+    <span class="pill ok" id="lastUpdate">last update 00:15:42</span>
+  </div>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col" style="flex:1.45">
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">01</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">CPU Usage</p><p class="metric-caption" id="cpuCap" style="margin-top:3px">cpu_usage_percent &middot; live processor usage</p></div>
+          <span class="pill" id="cpuLimit">limit 50%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" id="cpuFill" style="width:68%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right"><span id="cpuVal">34.20</span><span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">02</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">RAM Usage</p><p class="metric-caption" id="ramCap" style="margin-top:3px">ram_used_percent &middot; live memory usage</p></div>
+          <span class="pill" id="ramLimit">limit 80%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" id="ramFill" style="width:77%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right"><span id="ramVal">61.40</span><span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">03</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">Disk Usage</p><p class="metric-caption" id="diskCap" style="margin-top:3px">disk_used_percent &middot; root disk utilization</p></div>
+          <span class="pill" id="diskLimit">limit 90%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" id="diskFill" style="width:97%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right"><span id="diskVal">87.20</span><span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">04</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">Swap Usage</p><p class="metric-caption" id="swapCap" style="margin-top:3px">swap_used_percent &middot; swap of 2.0 GB</p></div>
+          <span class="pill" id="swapLimit">limit 80%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" id="swapFill" style="width:15%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right"><span id="swapVal">12.40</span><span class="unit">%</span></div>
+    </div>
+      
+  <div class="card tight" style="flex:none;display:flex;gap:26px;align-items:center">
+    <div style="flex:1"><p class="k">Load average</p>
+      <div class="v" id="loadAvg" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">0.42 &middot; 0.38 &middot; 0.35</div></div>
+    <div style="flex:1"><p class="k">Processes</p>
+      <div class="v" id="procCount" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">214 running</div></div>
+    <div style="flex:1"><p class="k">Uptime</p>
+      <div class="v" id="uptime" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">3 days, 4 hours</div></div>
+    <div style="flex:1"><p class="k">Sensor</p>
+      <div class="v" id="sensor" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">none on this VM</div></div>
+  </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card">
+        <p class="k">network_rx_bytes &middot; network_tx_bytes</p>
+        <p class="t">Network</p>
+        <div class="row" style="gap:26px;margin-top:12px">
+          <div><p class="metric-label">received</p><div class="num sm"><span id="netRxVal">412</span><span class="unit" id="netRxUnit">MB</span></div></div>
+          <div><p class="metric-label">sent</p><div class="num sm"><span id="netTxVal">88</span><span class="unit" id="netTxUnit">MB</span></div></div>
+        </div>
+        <p class="metric-caption" id="netIf" style="margin-top:12px">active_network_interfaces: eth0</p>
+      </div>
+      <div class="card">
+        <p class="k">From the senses</p>
+        <p class="t">System</p>
+        <div class="info-row"><span>Hostname</span><strong id="sysHost">syspet-vm</strong></div>
+        <div class="info-row"><span>Username</span><strong id="sysUser">mayan</strong></div>
+        <div class="info-row"><span>Processes</span><strong id="sysProc">214</strong></div>
+        <div class="info-row"><span>High-CPU processes</span><strong id="sysHigh">0</strong></div>
+        <div class="info-row"><span>Zombie processes</span><strong id="sysZombie">0 of 3</strong></div>
+        <div class="info-row"><span>CPU temperature</span><strong id="sysTemp" style="color:var(--dim)">N/A</strong></div>
+      </div>
+      <div class="card" style="flex:1">
+        <p class="k">collector/data/thresholds.env</p>
+        <p class="t">Every limit in one file</p>
+        <div class="info-row"><span>CPU</span><strong id="thrCpu">50%</strong></div>
+        <div class="info-row"><span>RAM</span><strong id="thrRam">80%</strong></div>
+        <div class="info-row"><span>Disk</span><strong id="thrDisk">90%</strong></div>
+        <div class="info-row"><span>Swap</span><strong id="thrSwap">80%</strong></div>
+        <div class="info-row"><span>Zombies</span><strong id="thrZombies">3</strong></div>
+        <div class="info-row"><span>Temperature</span><strong id="thrTemp">80 &deg;C</strong></div>
+        <div class="info-row"><span>Hysteresis samples</span><strong id="thrSamples">3 readings</strong></div>
+        <div class="info-row"><span>Hysteresis margin</span><strong id="thrMargin">5 points</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for System Monitoring, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fixed(v, d) { var n = num(v); return n === null ? null : n.toFixed(d); }
+  function fill(id, v, limit) {
+    var e = $(id), n = num(v), l = num(limit);
+    if (e && n !== null && l) { e.style.width = Math.max(0, Math.min(100, n / l * 100)).toFixed(0) + '%'; }
+  }
+  function bytes(value) {
+    var n = num(value);
+    if (n === null) { return ['\u2014', '']; }
+    if (n >= 1073741824) { return [(n / 1073741824).toFixed(1), 'GB']; }
+    if (n >= 1048576) { return [(n / 1048576).toFixed(1), 'MB']; }
+    return [(n / 1024).toFixed(1), 'KB'];
+  }
+  function uptimeText(seconds) {
+    var n = num(seconds);
+    if (n === null) { return '\u2014'; }
+    var days = Math.floor(n / 86400);
+    var hours = Math.floor((n % 86400) / 3600);
+    var mins = Math.floor((n % 3600) / 60);
+    if (days > 0) { return days + ' day' + (days === 1 ? '' : 's') + ', ' + hours + ' hours'; }
+    if (hours > 0) { return hours + ' hours, ' + mins + ' min'; }
+    return mins + ' min';
+  }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function blank(lim) {
+    lim = lim || {};
+    txt('cpuLimit', lim.CPU_THRESHOLD ? 'limit ' + lim.CPU_THRESHOLD + '%' : null);
+    txt('ramLimit', lim.RAM_THRESHOLD ? 'limit ' + lim.RAM_THRESHOLD + '%' : null);
+    txt('diskLimit', lim.DISK_THRESHOLD ? 'limit ' + lim.DISK_THRESHOLD + '%' : null);
+    txt('swapLimit', lim.SWAP_THRESHOLD ? 'limit ' + lim.SWAP_THRESHOLD + '%' : null);
+    txt('swapCap', 'swap_used_percent \u00b7 swap total not recorded');
+    ['cpuVal', 'ramVal', 'diskVal', 'swapVal'].forEach(function (id) { txt(id, '\u2014'); });
+    ['cpuFill', 'ramFill', 'diskFill', 'swapFill'].forEach(function (id) {
+      var el = $(id); if (el) { el.style.width = '0%'; }
+    });
+    txt('lastUpdate', 'no reading yet');
+    txt('loadAvg', '\u2014'); txt('procCount', '\u2014'); txt('uptime', '\u2014');
+    txt('netRxVal', '\u2014'); txt('netTxVal', '\u2014');
+    txt('netIf', 'collector/data/senses.csv is missing');
+    txt('sysHost', '\u2014'); txt('sysUser', '\u2014'); txt('sysProc', '\u2014');
+    txt('sysHigh', '\u2014'); txt('sysZombie', '\u2014');
+    txt('thrCpu', lim.CPU_THRESHOLD ? lim.CPU_THRESHOLD + '%' : null);
+    txt('thrRam', lim.RAM_THRESHOLD ? lim.RAM_THRESHOLD + '%' : null);
+    txt('thrDisk', lim.DISK_THRESHOLD ? lim.DISK_THRESHOLD + '%' : null);
+    txt('thrSwap', lim.SWAP_THRESHOLD ? lim.SWAP_THRESHOLD + '%' : null);
+    txt('thrZombies', lim.ZOMBIE_THRESHOLD !== undefined ? String(lim.ZOMBIE_THRESHOLD) : null);
+    txt('thrTemp', lim.TEMPERATURE_THRESHOLD ? lim.TEMPERATURE_THRESHOLD + ' \u00b0C' : null);
+    txt('thrSamples', lim.HYSTERESIS_SAMPLES !== undefined ? lim.HYSTERESIS_SAMPLES + ' readings' : null);
+    txt('thrMargin', lim.HYSTERESIS_MARGIN !== undefined ? lim.HYSTERESIS_MARGIN + ' points' : null);
+  }
+
+  function apply(d) {
+    var meta = d.meta || {}, lim = meta.limits || {};
+    var rows = [
+      ['cpu', d.cpu_usage_percent, lim.CPU_THRESHOLD, '%'],
+      ['ram', d.ram_used_percent, lim.RAM_THRESHOLD, '%'],
+      ['disk', d.disk_used_percent, lim.DISK_THRESHOLD, '%'],
+      ['swap', d.swap_used_percent, lim.SWAP_THRESHOLD, '%']
+    ];
+    rows.forEach(function (row) {
+      txt(row[0] + 'Val', fixed(row[1], 2) || (row[1] === null ? '\u2014' : null));
+      txt(row[0] + 'Limit', row[2] ? 'limit ' + row[2] + row[3] : null);
+      fill(row[0] + 'Fill', row[1], row[2]);
+    });
+    var swapTotal = num(d.swap_total_kb);
+    if (swapTotal !== null) { txt('swapCap', 'swap_used_percent \u00b7 swap of ' + (swapTotal / 1048576).toFixed(1) + ' GB'); }
+
+    txt('lastUpdate', d.timestamp ? 'last update ' + String(d.timestamp).slice(11, 19) : 'no reading yet');
+    txt('loadAvg', [fixed(d.load_1min, 2), fixed(d.load_5min, 2), fixed(d.load_15min, 2)].join(' \u00b7 '));
+    txt('procCount', d.process_count ? d.process_count + ' running' : null);
+    txt('uptime', uptimeText(d.uptime_seconds));
+    txt('sensor', (d.cpu_temperature_c && d.cpu_temperature_c !== 'N/A') ? d.cpu_temperature_c + ' \u00b0C' : 'none on this VM');
+
+    var rx = bytes(d.network_rx_bytes), tx = bytes(d.network_tx_bytes);
+    txt('netRxVal', rx[0]); txt('netRxUnit', rx[1]);
+    txt('netTxVal', tx[0]); txt('netTxUnit', tx[1]);
+    txt('netIf', (d.active_network_interfaces !== null && d.active_network_interfaces !== undefined
+      ? 'active_network_interfaces: ' + d.active_network_interfaces + ' (count, names not recorded)'
+      : 'active_network_interfaces: not recorded') + ' \u00b7 rx and tx are bytes since the last reading');
+
+    txt('sysHost', d.hostname);
+    txt('sysUser', d.username);
+    txt('sysProc', d.process_count);
+    txt('sysHigh', d.high_cpu_processes);
+    txt('sysZombie', d.zombie_processes !== null && d.zombie_processes !== undefined
+      ? d.zombie_processes + ' of ' + (lim.ZOMBIE_THRESHOLD || '?') : null);
+    var temp = $('sysTemp');
+    if (temp) {
+      if (d.cpu_temperature_c && d.cpu_temperature_c !== 'N/A') {
+        temp.textContent = d.cpu_temperature_c + ' \u00b0C';
+        temp.style.color = '';
+      } else {
+        temp.textContent = 'N/A';
+        temp.style.color = 'var(--dim)';
+      }
+    }
+
+    txt('thrCpu', lim.CPU_THRESHOLD ? lim.CPU_THRESHOLD + '%' : null);
+    txt('thrRam', lim.RAM_THRESHOLD ? lim.RAM_THRESHOLD + '%' : null);
+    txt('thrDisk', lim.DISK_THRESHOLD ? lim.DISK_THRESHOLD + '%' : null);
+    txt('thrSwap', lim.SWAP_THRESHOLD ? lim.SWAP_THRESHOLD + '%' : null);
+    txt('thrZombies', lim.ZOMBIE_THRESHOLD !== undefined ? String(lim.ZOMBIE_THRESHOLD) : null);
+    txt('thrTemp', lim.TEMPERATURE_THRESHOLD ? lim.TEMPERATURE_THRESHOLD + ' \u00b0C' : null);
+    txt('thrSamples', lim.HYSTERESIS_SAMPLES !== undefined ? lim.HYSTERESIS_SAMPLES + ' readings' : null);
+    txt('thrMargin', lim.HYSTERESIS_MARGIN !== undefined ? lim.HYSTERESIS_MARGIN + ' points' : null);
+  }
+
+  function tick() {
+    fetch('api.php?action=live&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        if (d.success === false) { banner(d.message || 'No senses readings yet.'); blank(d.meta && d.meta.limits); }
+        else { clearBanner(); apply(d); }
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/monitoring.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

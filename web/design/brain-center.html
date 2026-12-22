@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Brain</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html" class="active">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">Intelligent system analysis</p><h1>Brain</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>live analysis</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="card brain-hero" style="flex:none;display:flex;gap:28px;align-items:center;padding:22px 26px">
+    <div style="flex:1">
+      <p class="k" id="brainSource">state/brain.txt &middot; brain/brain.sh &middot; every 10 seconds</p>
+      <p class="t" style="font-size:16px;margin-top:8px">CPU in 30 minutes</p>
+      <div class="row" style="align-items:baseline;gap:14px;margin-top:6px">
+        <div class="num" style="font-size:52px"><span id="brainPred">41.6</span><span class="unit">%</span></div>
+        <span class="pill ok" id="brainPill">status: happy</span>
+      </div>
+      <p class="mood-desc" id="brainReason" style="margin-top:10px;max-width:620px">CPU is 34.2% now; on the trend of the
+        last 60 readings it stays under the 50% limit.</p>
+      <p class="note" id="brainUpdated" style="margin-top:14px">updated 00:15:40 &middot; limit cpu_threshold 50%</p>
+    </div>
+    <div class="brain-side" style="width:300px;flex:none">
+      <p class="metric-label">prediction horizon</p>
+      <div class="num sm" style="margin-top:4px">30<span class="unit">min</span></div>
+      <p class="metric-label" style="margin-top:14px">trend window</p>
+      <div class="num sm" style="margin-top:4px">60<span class="unit">readings</span></div>
+      <p class="metric-label" style="margin-top:14px">noise floor</p>
+      <div class="num sm" style="margin-top:4px">10<span class="unit">points</span></div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.4;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">last 60 readings &middot; 5 minutes of senses.csv</p>
+          <p class="t">CPU trend</p></div>
+        <span class="pill">derived from the csv</span></div>
+      <div style="margin-top:10px"><svg class="chart" style="height:250px" viewBox="0 0 520 120" preserveAspectRatio="none"><line x1="0" y1="87.5" x2="520" y2="87.5" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="61.0" x2="520" y2="61.0" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="34.5" x2="520" y2="34.5" stroke="#221f1b" stroke-width="1"/><polyline id="cpuLine" points="4.0,84.3 30.9,81.1 57.9,83.3 84.8,79.0 111.8,82.2 138.7,78.0 165.7,80.1 192.6,76.9 219.6,81.1 246.5,78.0 273.5,79.0 300.4,75.8 327.4,78.0 354.3,79.0 381.3,76.9 408.2,80.1 435.2,78.0 462.1,79.0 489.1,76.9 516.0,78.0" fill="none" stroke="#e97448" stroke-width="1.6""/></svg></div>
+      <div class="xaxis"><span>-5m</span><span>-3m</span><span>-1m</span><span>now</span></div>
+      <p class="note" id="trendNote" style="margin-top:14px">first half 31.2 &middot; second half 34.1 &middot; rise 2.9, under the noise floor</p>
+      <div class="hair" style="margin:16px 0 14px"></div>
+      <p class="k" id="brainRawLabel">state/brain.txt</p>
+      <p id="brainRaw" style="font-family:var(--mono);font-size:9.5px;color:var(--muted);margin:8px 0 0;line-height:1.9;white-space:pre-line">
+        STATUS=happy<br>PRED_CPU=41.6<br>
+        REASON=CPU is 34.2% now; on the trend of the last 60 readings it stays at 42% in 30 minutes, under the 50% limit.<br>
+        UPDATED=2026-12-22 00:15:40</p>
+      <p class="note" style="margin-top:auto">written every 10 seconds by brain/brain.sh</p>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">How the number is made</p>
+      <p class="t">The rule</p>
+      <div class="info-row"><span>Window</span><strong>30 minutes of readings</strong></div>
+      <div class="info-row"><span>Trend</span><strong>first half vs second half</strong></div>
+      <div class="info-row"><span>Noise</span><strong>a rise under 10 points counts as flat</strong></div>
+      <div class="info-row"><span>Projection</span><strong>360 steps of 5 seconds</strong></div>
+      <div class="info-row"><span>Worried when</span><strong id="ruleWorried">the projection passes 50%</strong></div>
+      <div class="info-row"><span>Reads</span><strong>collector/data/senses.csv</strong></div>
+      <div class="info-row"><span>Runs</span><strong>every 10 seconds, from start.sh</strong></div>
+      <div class="info-row"><span>Writes</span><strong id="ruleWrites">state/brain.txt</strong></div>
+      <div class="info-row"><span>Limit source</span><strong>cpu_threshold in thresholds.env</strong></div>
+      <div class="info-row"><span>Steps</span><strong>1800 seconds &divide; 5 second readings</strong></div>
+      <p class="note" style="margin-top:12px">a flat machine is never called worried</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for the Brain page, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fixed(v, d) { var n = num(v); return n === null ? null : n.toFixed(d); }
+  /* Same scale the design uses: 0% sits at y=114, 100% at y=8, x from 4 to 516. */
+  function y(cpu) { return Math.max(2, Math.min(118, 114 - 1.06 * cpu)).toFixed(1); }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function draw(series) {
+    var line = $('cpuLine');
+    if (!line) { return; }
+    if (!series || series.length < 2) { line.setAttribute('points', ''); return; }
+    var points = [];
+    series.forEach(function (point, index) {
+      var x = 4 + index * (512 / (series.length - 1));
+      points.push(x.toFixed(1) + ',' + y(point.cpu));
+    });
+    line.setAttribute('points', points.join(' '));
+  }
+
+  function apply(d) {
+    var status = d.status;
+    var pill = $('brainPill');
+    if (pill) {
+      pill.textContent = status ? 'status: ' + status : 'status: no data';
+      pill.className = 'pill ' + (String(status).toLowerCase() === 'worried' ? 'hot' : (status ? 'ok' : ''));
+    }
+    txt('brainPred', fixed(d.pred_cpu, 1) || '\u2014');
+    txt('brainReason', d.reason || 'state/brain.txt has not been written yet.');
+    if (d.derived) {
+      txt('brainUpdated', 'derived from the csv \u00b7 limit cpu_threshold ' + (d.limit || '?') + '%');
+      txt('brainSource', 'derived from collector/data/senses.csv \u00b7 brain/brain.sh rule \u00b7 every 5 seconds');
+      txt('brainRawLabel', 'derived now, no brain.txt on disk');
+      txt('ruleWrites', 'nothing on disk \u00b7 worked out on this page');
+    } else {
+      txt('brainUpdated', 'updated ' + (d.updated ? String(d.updated).slice(11, 19) : '--:--:--')
+        + ' \u00b7 limit cpu_threshold ' + (d.limit || '?') + '%');
+      txt('brainSource', ((d.source) || 'state/brain.txt') + ' \u00b7 brain/brain.sh \u00b7 every 10 seconds');
+      txt('brainRawLabel', (d.source) || 'state/brain.txt');
+      txt('ruleWrites', (d.source) || 'state/brain.txt');
+    }
+    txt('ruleWorried', 'the projection passes ' + (d.limit || '?') + '%');
+
+    var trend = d.trend || {};
+    draw(trend.series);
+    if (trend.rise !== null && trend.rise !== undefined) {
+      txt('trendNote', 'first half ' + trend.first_half + ' \u00b7 second half ' + trend.second_half
+        + ' \u00b7 rise ' + trend.rise + (trend.over_noise ? ', over the noise floor' : ', under the noise floor')
+        + ' \u00b7 ' + trend.readings + ' readings');
+    } else {
+      txt('trendNote', 'not enough readings yet for a trend (' + (trend.readings || 0) + ')');
+    }
+
+    var raw = $('brainRaw');
+    if (raw) {
+      if (!d.known) {
+        raw.textContent = 'no reading in collector/data/senses.csv yet';
+      } else if (d.derived) {
+        raw.textContent = 'DERIVED from collector/data/senses.csv (no brain.txt on disk)'
+          + '\nSTATUS=' + (d.status || '') + '\nPRED_CPU=' + (d.pred_cpu === null ? '' : d.pred_cpu)
+          + '\nREASON=' + (d.reason || '') + '\nUPDATED=' + (d.updated || '');
+      } else {
+        raw.textContent = 'STATUS=' + (d.status || '') + '\nPRED_CPU=' + (d.pred_cpu === null ? '' : d.pred_cpu)
+          + '\nREASON=' + (d.reason || '') + '\nUPDATED=' + (d.updated || '');
+      }
+    }
+  }
+
+  function tick() {
+    fetch('api.php?action=brain&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        if (!d.known) { banner('No brain.txt on disk and no readings in collector/data/senses.csv yet.'); }
+        else { clearBanner(); }
+        apply(d);
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/brain-center.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

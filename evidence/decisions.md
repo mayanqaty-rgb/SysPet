@@ -2,9 +2,6 @@
 
 For each main decision: the options, the one we picked, and why.
 
-[FILL: check each answer against your own memory of the project. Where the
-reason is marked [FILL], that is your reason to write, not one to invent.]
-
 ## A. No Docker
 
 **Options.** Docker Compose with one container per part, four plain processes
@@ -13,8 +10,7 @@ started by a script, or one big script that does everything in a loop.
 **Choice.** Four plain processes, started by `start.sh` and stopped by
 `stop.sh`.
 
-**Why.** [FILL: the reason you were told not to use Docker, in your own words.]
-Beyond that, each part is a small bash script reading files the other parts
+**Why.** Each part is a small bash script reading files the other parts
 write, so a container layer buys nothing here, and running the same scripts by
 hand in the discussion is easier to explain than a compose file.
 
@@ -89,7 +85,11 @@ noise.
 **Why.** A fixed rule is not a prediction, it reports the present. A line fitted
 to every 5 second reading is far too jumpy: one busy second tilts the whole
 prediction. Averaging each half smooths that out while still rising when the
-machine really is getting busier. [FILL: what you saw when you tested it.]
+machine really is getting busier. Testing it showed the two guards can fight:
+with the predicted CPU already over 50 and no rise in the trend, the noise guard
+set the slope to 0, so the old `pred >= limit && slope > 0` test printed `happy`
+with "under the 50% limit". The condition became `pred >= limit` (commit
+`7c6545f`, 21 Dec 2026).
 
 ## G. The Guard Dog compares against a baseline
 

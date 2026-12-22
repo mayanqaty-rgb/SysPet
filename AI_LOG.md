@@ -43,8 +43,9 @@ threshold and the 30-minute horizon are the team's.
 
 ### web/ - the Face
 Mayan's part. AI help: the page and `api.php` were patched to read the live
-state files, and the single mood rule was written. The design and the nine pages
-are the team's.
+state files, and the single mood rule was written. The design of the one page
+(`web/index.html`: the four panels, the seven mood buttons and the seven mood
+descriptions) is the team's.
 
 ### guard/ - the Guard Dog
 Yassin's part. AI help: the four checks were drafted, and the baseline was fixed

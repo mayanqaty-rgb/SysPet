@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · design set</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<section class="sheet"><div class="screen no-sidebar">
+<div class="wtop">
+  <div class="brandblock"><div class="brand-name">SysPet</div>
+    <div class="brand-sub">Your system companion</div></div>
+  <div class="wtop-right">
+    <div class="mode-indicator"><span class="dot"></span>system interface</div>
+    <a class="btn on" href="dashboard.html">Enter SysPet &nbsp;&rarr;</a>
+  </div>
+</div>
+<div class="wbody">
+  <div class="well">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="wglow"></div>
+    <img class="float" src="assets/fatosa-happy.webp" alt="Youssef, the SysPet companion">
+    <div class="plate"><span class="dot"></span><div><b>YOUSSEF</b><small>Your digital companion</small></div></div>
+  </div>
+  <div class="wcopy">
+    <p class="k">Welcome to SysPet</p>
+    <h1>Your computer<br>has <em>feelings.</em></h1>
+    <p class="wdesc">Meet Youssef. Your personal system companion: it watches this machine, shows how
+      it is doing as a mood, and warns you before a number turns bad.</p>
+    <div class="ready"><span class="dot"></span>Youssef is ready</div>
+    <div class="crew"><p class="k">Made by</p>
+      <div class="names"><span>Mayan Ismail</span><span>Yassin Hazem</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="strip4">
+  <div class="cell"><p class="k">The senses</p><div class="v">cpu &middot; memory &middot; disk</div></div>
+  <div class="cell"><p class="k">The brain</p><div class="v">30 minutes ahead</div></div>
+  <div class="cell"><p class="k">The guard dog</p><div class="v">four checks</div></div>
+  <div class="cell"><p class="k">The face</p><div class="v">seven moods</div></div>
+</div>
+<footer class="footer"><span>SysPet &copy; 2026</span><span>Your System, Your Companion.</span>
+  <span>Powered by Youssef</span></footer>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html" class="active">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Dashboard</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>connected to senses</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:252px">
+    <div class="card pet-card" style="flex:1.62">
+      <div class="pet-glow" style="--glow:rgba(224,178,90,.55)"></div>
+      <div class="pet-info">
+        <p class="k">Current mood &middot; state/status.json</p>
+        <p class="mood-big">Happy</p>
+        <p class="mood-desc">Everything is below warning levels.</p>
+        <p class="pet-msg">&ldquo;All four parts are talking. Nothing is over its limit.&rdquo;</p>
+        <p class="note" style="margin-top:12px">the pet&rsquo;s face follows your system&rsquo;s mood</p>
+      </div>
+      <div class="pet-stage"><img class="float" src="assets/fatosa-happy.webp" alt="Youssef, happy"></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <div><p class="k">The brain &middot; state/brain.txt</p><p class="t">Prediction</p></div>
+          <span class="pill ok">happy</span></div>
+        <div class="row" style="align-items:baseline;gap:8px;margin-top:8px">
+          <div class="num sm">41.6<span class="unit">%</span></div>
+          <p class="metric-caption">predicted CPU in 30 minutes</p></div>
+        <p class="metric-caption" style="margin-top:8px">CPU is 34.2% now; on the trend of the last 60
+          readings it stays under the 50% limit.</p>
+        <p class="note" style="margin-top:auto">updated 00:15:40 &middot; limit 50%</p>
+      </div>
+      <div class="card tight" style="flex:none">
+        <p class="k">System connection</p>
+        <div class="row" style="gap:14px;margin-top:7px;flex-wrap:wrap">
+          <span class="conn"><span class="dot"></span>senses</span>
+          <span class="conn"><span class="dot"></span>brain</span>
+          <span class="conn"><span class="dot"></span>guard dog</span>
+          <span class="conn"><span class="dot"></span>website api</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:none"><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">CPU Usage</span><span class="pill">limit 50%</span></div>
+      <div class="num" style="font-size:27px">34.20<span class="unit">%</span></div>
+      <div class="track"><div class="fill" style="width:68%"></div></div>
+      <p class="metric-caption">Live processor usage</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">RAM Usage</span><span class="pill">limit 80%</span></div>
+      <div class="num" style="font-size:27px">61.40<span class="unit">%</span></div>
+      <div class="track"><div class="fill" style="width:77%"></div></div>
+      <p class="metric-caption">Live memory usage</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Disk Usage</span><span class="pill">limit 90%</span></div>
+      <div class="num" style="font-size:27px">87.20<span class="unit">%</span></div>
+      <div class="track"><div class="fill" style="width:97%"></div></div>
+      <p class="metric-caption">Root disk utilization</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Swap Usage</span><span class="pill">limit 80%</span></div>
+      <div class="num" style="font-size:27px">12.40<span class="unit">%</span></div>
+      <div class="track"><div class="fill" style="width:15%"></div></div>
+      <p class="metric-caption">Swap of 2.0 GB</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Zombies</span><span class="pill">limit 3</span></div>
+      <div class="num" style="font-size:27px">0<span class="unit"></span></div>
+      <div class="track"><div class="fill" style="width:0%"></div></div>
+      <p class="metric-caption">Over 3 turns Feverish</p>
+    </div></div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.5;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">collector/data/senses.csv</p><p class="t">Senses readings</p></div>
+        <span class="pill">one row every 5 seconds</span></div>
+      <table style="margin-top:8px">
+        <tr><th>time</th><th>cpu %</th><th>ram %</th><th>disk %</th><th>load 1m</th><th>zombies</th></tr>
+        <tr><td class='hi'>00:15:42</td><td>34.20</td><td>61.40</td><td>87.20</td><td>0.42</td><td>0</td></tr><tr><td class='hi'>00:15:37</td><td>31.80</td><td>61.30</td><td>87.20</td><td>0.38</td><td>0</td></tr><tr><td class='hi'>00:15:32</td><td>29.40</td><td>61.10</td><td>87.20</td><td>0.35</td><td>0</td></tr><tr><td class='hi'>00:15:27</td><td>36.10</td><td>61.50</td><td>87.10</td><td>0.44</td><td>0</td></tr><tr><td class='hi'>00:15:22</td><td>27.90</td><td>60.90</td><td>87.10</td><td>0.31</td><td>0</td></tr><tr><td class='hi'>00:15:17</td><td>33.50</td><td>61.20</td><td>87.10</td><td>0.40</td><td>0</td></tr><tr><td class='hi'>00:15:12</td><td>38.20</td><td>61.60</td><td>87.10</td><td>0.46</td><td>0</td></tr><tr><td class='hi'>00:15:07</td><td>35.70</td><td>61.40</td><td>87.10</td><td>0.43</td><td>0</td></tr><tr><td class='hi'>00:15:02</td><td>30.10</td><td>61.00</td><td>87.00</td><td>0.36</td><td>0</td></tr><tr><td class='hi'>00:14:57</td><td>28.60</td><td>60.80</td><td>87.00</td><td>0.33</td><td>0</td></tr><tr><td class='hi'>00:14:52</td><td>32.40</td><td>61.10</td><td>87.00</td><td>0.39</td><td>0</td></tr><tr><td class='hi'>00:14:47</td><td>29.80</td><td>60.70</td><td>87.00</td><td>0.34</td><td>0</td></tr><tr><td class='hi'>00:14:42</td><td>31.20</td><td>60.90</td><td>87.00</td><td>0.37</td><td>0</td></tr><tr><td class='hi'>00:14:37</td><td>27.40</td><td>60.60</td><td>87.00</td><td>0.32</td><td>0</td></tr><tr><td class='hi'>00:14:32</td><td>33.90</td><td>61.00</td><td>87.00</td><td>0.41</td><td>0</td></tr>
+      </table>
+      <p class="note" style="margin-top:auto">26 columns per row &middot; written by collector/senses.sh</p>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">collector/data/alerts.log</p><p class="t">Recent alerts</p></div>
+        <span class="pill">3 readings before an alert</span></div>
+      
+    <div class="alert-item"><span class="alert-dot" style="background:var(--hungry)"></span>
+      <div><p class="alert-title">DISK above its threshold</p>
+      <p class="alert-msg">87.20 over 90 &middot; recovery at 85</p></div>
+      <span class="alert-time">00:02</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--ok)"></span>
+      <div><p class="alert-title">DISK recovered</p>
+      <p class="alert-msg">84.60, five points under the limit</p></div>
+      <span class="alert-time">23:41</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--worried)"></span>
+      <div><p class="alert-title">CPU recovered</p>
+      <p class="alert-msg">44.10, back under 50</p></div>
+      <span class="alert-time">23:12</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--feverish)"></span>
+      <div><p class="alert-title">ZOMBIE_PROCESSES warning</p>
+      <p class="alert-msg">4 over the limit of 3</p></div>
+      <span class="alert-time">22:40</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--ok)"></span>
+      <div><p class="alert-title">ZOMBIE_PROCESSES recovered</p>
+      <p class="alert-msg">1, below 3 minus the margin</p></div>
+      <span class="alert-time">22:38</span></div>
+      <p class="note" style="margin-top:auto">clears only 5 points below the threshold</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html" class="active">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>System Monitoring</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>live metrics</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;align-items:flex-end;justify-content:space-between">
+    <div><p class="k">collector/senses.sh &middot; every 5 seconds</p>
+      <p class="t" style="font-size:18px">Your system at a glance.</p></div>
+    <span class="pill ok">last update 00:15:42</span>
+  </div>
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col" style="flex:1.45">
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">01</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">CPU Usage</p><p class="metric-caption" style="margin-top:3px">cpu_usage_percent &middot; live processor usage</p></div>
+          <span class="pill">limit 50%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" style="width:68%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right">34.20<span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">02</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">RAM Usage</p><p class="metric-caption" style="margin-top:3px">ram_used_percent &middot; live memory usage</p></div>
+          <span class="pill">limit 80%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" style="width:77%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right">61.40<span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">03</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">Disk Usage</p><p class="metric-caption" style="margin-top:3px">disk_used_percent &middot; root disk utilization</p></div>
+          <span class="pill">limit 90%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" style="width:97%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right">87.20<span class="unit">%</span></div>
+    </div>
+      <div class="card" style="flex:1;display:flex;align-items:center;gap:22px;padding:18px 22px">
+      <span class="mood-number">04</span>
+      <div style="flex:1;min-width:0">
+        <div class="row" style="align-items:baseline;justify-content:space-between">
+          <div><p class="t" style="margin:0">Swap Usage</p><p class="metric-caption" style="margin-top:3px">swap_used_percent &middot; swap of 2.0 GB</p></div>
+          <span class="pill">limit 80%</span></div>
+        <div style="margin-top:14px"><div class="track"><div class="fill" style="width:15%"></div></div></div>
+      </div>
+      <div class="num" style="width:120px;text-align:right">12.40<span class="unit">%</span></div>
+    </div>
+      
+  <div class="card tight" style="flex:none;display:flex;gap:26px;align-items:center">
+    <div style="flex:1"><p class="k">Load average</p>
+      <div class="v" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">0.42 &middot; 0.38 &middot; 0.35</div></div>
+    <div style="flex:1"><p class="k">Processes</p>
+      <div class="v" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">214 running</div></div>
+    <div style="flex:1"><p class="k">Uptime</p>
+      <div class="v" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">3 days, 4 hours</div></div>
+    <div style="flex:1"><p class="k">Sensor</p>
+      <div class="v" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px">none on this VM</div></div>
+  </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card">
+        <p class="k">network_rx_bytes &middot; network_tx_bytes</p>
+        <p class="t">Network</p>
+        <div class="row" style="gap:26px;margin-top:12px">
+          <div><p class="metric-label">received</p><div class="num sm">412<span class="unit">MB</span></div></div>
+          <div><p class="metric-label">sent</p><div class="num sm">88<span class="unit">MB</span></div></div>
+        </div>
+        <p class="metric-caption" style="margin-top:12px">active_network_interfaces: eth0</p>
+      </div>
+      <div class="card">
+        <p class="k">From the senses</p>
+        <p class="t">System</p>
+        <div class="info-row"><span>Hostname</span><strong>syspet-vm</strong></div>
+        <div class="info-row"><span>Username</span><strong>mayan</strong></div>
+        <div class="info-row"><span>Processes</span><strong>214</strong></div>
+        <div class="info-row"><span>High-CPU processes</span><strong>0</strong></div>
+        <div class="info-row"><span>Zombie processes</span><strong>0 of 3</strong></div>
+        <div class="info-row"><span>CPU temperature</span><strong style="color:var(--dim)">N/A</strong></div>
+      </div>
+      <div class="card" style="flex:1">
+        <p class="k">collector/data/thresholds.env</p>
+        <p class="t">Every limit in one file</p>
+        <div class="info-row"><span>CPU</span><strong>50%</strong></div>
+        <div class="info-row"><span>RAM</span><strong>80%</strong></div>
+        <div class="info-row"><span>Disk</span><strong>90%</strong></div>
+        <div class="info-row"><span>Swap</span><strong>80%</strong></div>
+        <div class="info-row"><span>Zombies</span><strong>3</strong></div>
+        <div class="info-row"><span>Temperature</span><strong>80 &deg;C</strong></div>
+        <div class="info-row"><span>Hysteresis samples</span><strong>3 readings</strong></div>
+        <div class="info-row"><span>Hysteresis margin</span><strong>5 points</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html" class="active">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Mood Lab</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot warm"></span>mood preview</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;align-items:flex-end;justify-content:space-between">
+    <div><p class="k">Explore all 7 moods &middot; web/index.html</p>
+      <p class="t" style="font-size:18px">Seven moods, one rule each.</p></div>
+    <div class="row" style="align-items:center;gap:10px">
+      <span class="pill">scared &rsaquo; worried &rsaquo; sleeping &rsaquo; feverish &rsaquo; hungry &rsaquo; tired &rsaquo; happy</span>
+      <span class="btn on">Return to Live Mood</span></div>
+  </div>
+  <div class="card tight" style="flex:none;display:flex;align-items:center;gap:16px">
+    <span class="mood-number">preview</span>
+    <div><span class="metric-label">now showing</span>
+      <span style="font-size:13px;font-weight:600;margin-left:10px">Happy</span>
+      <span style="font-size:11.5px;color:var(--muted);margin-left:10px">Everything is below warning levels.</span></div>
+    <span class="note" style="margin-left:auto">click a mood to preview your character&rsquo;s expression</span>
+  </div>
+  <div class="mood-grid" style="flex:1;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr">
+    <div class="card mood-card sel" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">01</span>
+        <span class="pill">default</span></div>
+      <div class="pic"><img src="assets/fatosa-happy.webp" alt="Youssef, happy"></div>
+      <h3>Happy</h3>
+      <p>Everything is below warning levels.</p>
+    </div><div class="card mood-card" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">02</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-tired.webp" alt="Youssef, tired"></div>
+      <h3>Tired</h3>
+      <p>CPU usage or system load is high.</p>
+    </div><div class="card mood-card" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">03</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-hungry.webp" alt="Youssef, hungry"></div>
+      <h3>Hungry</h3>
+      <p>Available disk space is low.</p>
+    </div><div class="card mood-card" style="grid-column:span 3">
+      <div class="top"><span class="mood-number">04</span>
+        <span class="pill">senses numbers</span></div>
+      <div class="pic"><img src="assets/fatosa-feverish.webp" alt="Youssef, feverish"></div>
+      <h3>Feverish</h3>
+      <p>High CPU activity or temperature detected.</p>
+    </div><div class="card mood-card" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">05</span>
+        <span class="pill">guard dog</span></div>
+      <div class="pic"><img src="assets/fatosa-scared.webp" alt="Youssef, scared"></div>
+      <h3>Scared</h3>
+      <p>A security event was detected.</p>
+    </div><div class="card mood-card" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">06</span>
+        <span class="pill">brain</span></div>
+      <div class="pic"><img src="assets/fatosa-worried.webp" alt="Youssef, worried"></div>
+      <h3>Worried</h3>
+      <p>The Brain predicts possible trouble.</p>
+    </div><div class="card mood-card" style="grid-column:span 4">
+      <div class="top"><span class="mood-number">07</span>
+        <span class="pill">the face</span></div>
+      <div class="pic"><img src="assets/fatosa-sleeping.webp" alt="Youssef, sleeping"></div>
+      <h3>Sleeping</h3>
+      <p>System activity has remained low.</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html" class="active">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System protection</p><h1>Guard Dog</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>guard dog calm</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:214px">
+    <div class="card" style="flex:1.55;display:flex;align-items:center;gap:26px">
+      <div class="num" style="font-size:46px;color:var(--ok)">CALM</div>
+      <div style="flex:1">
+        <p class="k">state/guard.txt &middot; written by guard/guard.sh</p>
+        <p class="t" style="margin-top:6px">Four checks, every ten seconds.</p>
+        <p class="metric-caption" style="margin-top:6px">Any hit writes SCARED, which the face turns into
+          the Scared mood before anything else is considered. The baseline is saved after start.sh brings the
+          page up, so the web server port counts as normal.</p>
+      </div>
+      <span class="pill ok">no events</span>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">guard/hashes_baseline.txt</p>
+      <p class="t">Watched files</p>
+      <div style="margin-top:6px"><div class="info-row" style="padding:5px 0"><span>web/index.html</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>web/api.php</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>web/mood.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>collector/senses.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>brain/brain.sh</span><strong>unchanged</strong></div><div class="info-row" style="padding:5px 0"><span>guard/guard.sh</span><strong>unchanged</strong></div></div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:none;height:236px"><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">01</span><span class="pill ok">clear</span></div>
+      <p class="t" style="margin:0">New listening port</p>
+      <p class="note">ss -tuln</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A port listening now that was not listening when the baseline was saved. The baseline lives in guard/normal.txt.</p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">02</span><span class="pill ok">clear</span></div>
+      <p class="t" style="margin:0">Failed logins</p>
+      <p class="note">journalctl</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">Three or more failed logins in the last ten minutes. Needs sudo for the system journal, so it is skipped, not faked, when sudo is not available.</p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">03</span><span class="pill ok">clear</span></div>
+      <p class="t" style="margin:0">High-CPU process</p>
+      <p class="note">ps -eo pcpu,comm</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A process at 90% CPU or more that is not a known system or demo tool. The safe list covers bash, ps, php, systemd and the stress tools.</p>
+    </div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="mood-number">04</span><span class="pill ok">clear</span></div>
+      <p class="t" style="margin:0">File integrity</p>
+      <p class="note">sha256sum -c</p>
+      <p style="font-size:10.5px;color:var(--dim);margin:0;line-height:1.45">A watched file that no longer matches guard/hashes_baseline.txt. Six files are watched: the page, the api, the mood rule and the three scripts.</p>
+    </div></div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.2;display:flex;flex-direction:column">
+      <p class="k">What a hit does</p>
+      <p class="t">From one alert to the Scared face</p>
+      <div class="info-row"><span>1 &middot; guard.sh</span><strong>writes the line to guard.log</strong></div>
+      <div class="info-row"><span>2 &middot; guard.txt</span><strong>becomes SCARED</strong></div>
+      <div class="info-row"><span>3 &middot; mood.sh</span><strong>reads it first, above every other rule</strong></div>
+      <div class="info-row"><span>4 &middot; the page</span><strong>shows the Scared mood within 5 seconds</strong></div>
+      <p class="note" style="margin-top:18px">state/guard.txt after a hit</p>
+      <p style="font-family:var(--mono);font-size:10px;color:var(--accent);margin:6px 0 0">SCARED</p>
+      <p class="note" style="margin-top:auto">run guard.sh --baseline once to record what normal looks like</p>
+    </div>
+    <div class="card" style="flex:1.4;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">state/guard.log &middot; timestamp|GUARD|message</p>
+          <p class="t">Recent events</p></div>
+        <span class="note">last event 2 days ago</span></div>
+      <p style="font-family:var(--mono);font-size:9.5px;color:var(--muted);margin:12px 0 0;line-height:1.9">
+        2026-12-19 21:04:11|GUARD|new listening port: tcp:0.0.0.0:4444<br>
+        2026-12-19 21:05:02|GUARD|all calm<br>
+        2026-12-19 20:58:30|GUARD|file changed: web/index.html<br>
+        2026-12-19 20:58:41|GUARD|all calm<br>
+        2026-12-18 19:22:07|GUARD|4 failed logins in the last 10 minutes<br>
+        2026-12-18 19:22:19|GUARD|all calm</p>
+      <p class="note" style="margin-top:auto">one line per event, appended by guard.sh</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html" class="active">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">Intelligent system analysis</p><h1>Brain</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>live analysis</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="card" style="flex:none;display:flex;gap:28px;align-items:center;padding:22px 26px">
+    <div style="flex:1">
+      <p class="k">state/brain.txt &middot; brain/brain.sh &middot; every 10 seconds</p>
+      <p class="t" style="font-size:16px;margin-top:8px">CPU in 30 minutes</p>
+      <div class="row" style="align-items:baseline;gap:14px;margin-top:6px">
+        <div class="num" style="font-size:52px">41.6<span class="unit">%</span></div>
+        <span class="pill ok">status: happy</span>
+      </div>
+      <p class="mood-desc" style="margin-top:10px;max-width:620px">CPU is 34.2% now; on the trend of the
+        last 60 readings it stays under the 50% limit.</p>
+      <p class="note" style="margin-top:14px">updated 00:15:40 &middot; limit cpu_threshold 50%</p>
+    </div>
+    <div style="width:300px;flex:none">
+      <p class="metric-label">prediction horizon</p>
+      <div class="num sm" style="margin-top:4px">30<span class="unit">min</span></div>
+      <p class="metric-label" style="margin-top:14px">trend window</p>
+      <div class="num sm" style="margin-top:4px">60<span class="unit">readings</span></div>
+      <p class="metric-label" style="margin-top:14px">noise floor</p>
+      <div class="num sm" style="margin-top:4px">10<span class="unit">points</span></div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.4;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">last 60 readings &middot; 5 minutes of senses.csv</p>
+          <p class="t">CPU trend</p></div>
+        <span class="pill">derived from the csv</span></div>
+      <div style="margin-top:10px"><svg class="chart" style="height:250px" viewBox="0 0 520 120" preserveAspectRatio="none"><line x1="0" y1="87.5" x2="520" y2="87.5" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="61.0" x2="520" y2="61.0" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="34.5" x2="520" y2="34.5" stroke="#221f1b" stroke-width="1"/><polyline points="4.0,84.3 30.9,81.1 57.9,83.3 84.8,79.0 111.8,82.2 138.7,78.0 165.7,80.1 192.6,76.9 219.6,81.1 246.5,78.0 273.5,79.0 300.4,75.8 327.4,78.0 354.3,79.0 381.3,76.9 408.2,80.1 435.2,78.0 462.1,79.0 489.1,76.9 516.0,78.0" fill="none" stroke="#e97448" stroke-width="1.6"/></svg></div>
+      <div class="xaxis"><span>-5m</span><span>-3m</span><span>-1m</span><span>now</span></div>
+      <p class="note" style="margin-top:14px">first half 31.2 &middot; second half 34.1 &middot; rise 2.9, under the noise floor</p>
+      <div class="hair" style="margin:16px 0 14px"></div>
+      <p class="k">state/brain.txt</p>
+      <p style="font-family:var(--mono);font-size:9.5px;color:var(--muted);margin:8px 0 0;line-height:1.9">
+        STATUS=happy<br>PRED_CPU=41.6<br>
+        REASON=CPU is 34.2% now; on the trend of the last 60 readings it stays at 42% in 30 minutes, under the 50% limit.<br>
+        UPDATED=2026-12-22 00:15:40</p>
+      <p class="note" style="margin-top:auto">written every 10 seconds by brain/brain.sh</p>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">How the number is made</p>
+      <p class="t">The rule</p>
+      <div class="info-row"><span>Window</span><strong>30 minutes of readings</strong></div>
+      <div class="info-row"><span>Trend</span><strong>first half vs second half</strong></div>
+      <div class="info-row"><span>Noise</span><strong>a rise under 10 points counts as flat</strong></div>
+      <div class="info-row"><span>Projection</span><strong>360 steps of 5 seconds</strong></div>
+      <div class="info-row"><span>Worried when</span><strong>the projection passes 50%</strong></div>
+      <div class="info-row"><span>Reads</span><strong>collector/data/senses.csv</strong></div>
+      <div class="info-row"><span>Runs</span><strong>every 10 seconds, from start.sh</strong></div>
+      <div class="info-row"><span>Writes</span><strong>state/brain.txt</strong></div>
+      <div class="info-row"><span>Limit source</span><strong>cpu_threshold in thresholds.env</strong></div>
+      <div class="info-row"><span>Steps</span><strong>1800 seconds &divide; 5 second readings</strong></div>
+      <p class="note" style="margin-top:12px">a flat machine is never called worried</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html" class="active">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>System Reports</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>report ready</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="card tight" style="flex:none;display:flex;align-items:center;gap:18px">
+    <span class="mood-number">period</span>
+    <span style="font-size:15px;font-weight:600">Last 60 minutes</span>
+    <span class="metric-caption">23:15 &rarr; 00:15 &middot; 720 readings at 5 seconds</span>
+    <span class="pill ok" style="margin-left:auto">full coverage</span>
+  </div>
+
+  <div class="row" style="flex:none;height:290px">
+    <div class="card" style="flex:1.55;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">senses.csv &middot; 720 rows</p><p class="t">CPU and RAM, last hour</p></div>
+        <div class="legend"><span><b style="background:var(--accent)"></b>cpu</span>
+          <span><b style="background:var(--worried)"></b>ram</span></div></div>
+      <div style="margin-top:10px"><svg class="chart" style="height:180px" viewBox="0 0 520 120" preserveAspectRatio="none"><line x1="0" y1="87.5" x2="520" y2="87.5" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="61.0" x2="520" y2="61.0" stroke="#221f1b" stroke-width="1"/><line x1="0" y1="34.5" x2="520" y2="34.5" stroke="#221f1b" stroke-width="1"/><polyline points="4.0,52.5 30.9,50.4 57.9,51.5 84.8,48.3 111.8,49.3 138.7,47.2 165.7,50.4 192.6,46.2 219.6,48.3 246.5,49.3 273.5,47.2 300.4,48.3 327.4,45.1 354.3,47.2 381.3,49.3 408.2,48.3 435.2,50.4 462.1,47.2 489.1,49.3 516.0,48.3" fill="none" stroke="#5f9fd0" stroke-width="1.4" opacity=".85"/><polyline points="4.0,86.4 30.9,81.1 57.9,84.3 84.8,78.0 111.8,82.2 138.7,75.8 165.7,79.0 192.6,73.7 219.6,78.0 246.5,81.1 273.5,76.9 300.4,80.1 327.4,74.8 354.3,78.0 381.3,82.2 408.2,79.0 435.2,81.1 462.1,76.9 489.1,80.1 516.0,78.0" fill="none" stroke="#e97448" stroke-width="1.6"/></svg></div>
+      <p class="note" style="margin-top:auto">23:15 &rarr; 00:15 &middot; cpu 34.2% average &middot; ram 61.4% average &middot; peak cpu 47.9% &middot; all values derived from the csv</p>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="row" style="flex:1">
+        <div class="card tight metric"><span class="metric-label">CPU average</span>
+          <div class="num sm">34.2<span class="unit">%</span></div>
+          <p class="metric-caption">peak 47.9%</p></div>
+        <div class="card tight metric"><span class="metric-label">RAM average</span>
+          <div class="num sm">61.4<span class="unit">%</span></div>
+          <p class="metric-caption">peak 68.2%</p></div>
+      </div>
+      <div class="row" style="flex:1">
+        <div class="card tight metric"><span class="metric-label">Disk used</span>
+          <div class="num sm">87.2<span class="unit">%</span></div>
+          <p class="metric-caption">limit 90%</p></div>
+        <div class="card tight metric"><span class="metric-label">Alerts raised</span>
+          <div class="num sm">1</div>
+          <p class="metric-caption">disk warning, cleared</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.2">
+      <p class="k">state/mood-history.csv</p>
+      <p class="t">Mood changes in the period</p>
+      <div class="info-row"><span>00:12:10</span><strong>Happy</strong></div>
+      <div class="info-row"><span>00:09:48</span><strong>Tired</strong></div>
+      <div class="info-row"><span>00:06:31</span><strong>Happy</strong></div>
+      <div class="info-row"><span>00:02:15</span><strong>Hungry</strong></div>
+      <div class="info-row"><span>23:58:40</span><strong>Happy</strong></div>
+      <div class="info-row"><span>23:41:02</span><strong>Sleeping</strong></div>
+      <div class="info-row"><span>23:38:55</span><strong>Happy</strong></div>
+      <div class="info-row"><span>23:20:31</span><strong>Tired</strong></div>
+      <div class="info-row"><span>23:16:09</span><strong>Happy</strong></div>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">network_rx_bytes &middot; network_tx_bytes</p>
+      <p class="t">Data transfer</p>
+      <div class="row" style="gap:30px;margin-top:14px">
+        <div><p class="metric-label">received</p><div class="num sm">412<span class="unit">MB</span></div></div>
+        <div><p class="metric-label">sent</p><div class="num sm">88<span class="unit">MB</span></div></div>
+      </div>
+      <p class="note" style="margin-top:16px">cumulative counters, not per hour</p>
+      <div class="info-row" style="margin-top:14px"><span>Interface</span><strong>eth0</strong></div>
+      <div class="info-row"><span>Rate now</span><strong>1.4 MB/s down</strong></div>
+    </div>
+    <div class="card" style="flex:1">
+      <p class="k">alerts.log &middot; with hysteresis</p>
+      <p class="t">What fired</p>
+      <div class="info-row"><span>Disk</span><strong>warning at 90%</strong></div>
+      <div class="info-row"><span>CPU</span><strong>no alert</strong></div>
+      <div class="info-row"><span>RAM</span><strong>no alert</strong></div>
+      <div class="info-row"><span>Swap</span><strong>no alert</strong></div>
+      <div class="info-row"><span>Zombies</span><strong>no alert</strong></div>
+      <div class="info-row"><span>Temperature</span><strong style="color:var(--dim)">no sensor</strong></div>
+      <p class="note" style="margin-top:14px">a metric must stay over for 3 readings before it fires</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html" class="active">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Achievements</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot warm"></span>milestones</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:120px">
+    <div class="card" style="flex:1.6;display:flex;align-items:center;gap:22px">
+      <div class="num" style="font-size:38px">3<span class="unit">/ 9</span></div>
+      <div style="flex:1">
+        <p class="k">Milestones</p>
+        <p class="t" style="margin-top:4px">Things the system has actually done.</p>
+        <div style="margin-top:12px"><div class="track"><div class="fill" style="width:33%"></div></div></div>
+        <p class="metric-caption" style="margin-top:10px">unlocked from the senses log, the guard baseline
+          and the mood history</p>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;align-items:center;gap:14px">
+      <img class="float" src="assets/fatosa-happy.webp" alt="Youssef"
+        style="height:96px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))">
+      <div><p class="k">Youssef says</p>
+        <p class="mood-desc" style="margin-top:4px">Three so far. Keep the machine honest and the
+          rest follow.</p></div>
+    </div>
+  </div>
+  <div class="mood-grid" style="flex:none;height:470px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)">
+    <div class="card badge" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>First reading</h4><p>senses.csv has its first row.</p></div><div class="card badge" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>Seven faces</h4><p>All seven moods have been seen at least once.</p></div><div class="card badge" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>Baseline saved</h4><p>guard.sh --baseline has been run.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Clean sweep</h4><p>All four checks clear for a whole day.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Watcher</h4><p>The file check passes a hundred times.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Called it</h4><p>The brain says worried and the CPU does pass the limit.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Night shift</h4><p>Sleeping for the full three minutes.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Thousand rows</h4><p>A thousand readings in senses.csv.</p></div><div class="card badge locked" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>SysPet expert</h4><p>Every other badge unlocked.</p></div>
+  </div>
+  <div class="card tight" style="flex:none;height:158px;display:flex;flex-direction:column;gap:0">
+    <div style="flex:1;display:flex;gap:26px;align-items:center">
+    <div style="flex:1"><p class="k">Where a badge comes from</p>
+      <p class="metric-caption" style="margin-top:6px">senses.csv &middot; a row count, the moods it recorded</p></div>
+    <div style="flex:1"><p class="k">And from</p>
+      <p class="metric-caption" style="margin-top:6px">guard/hashes_baseline.txt &middot; the baseline being saved</p></div>
+    <div style="flex:1"><p class="k">And from</p>
+      <p class="metric-caption" style="margin-top:6px">state/mood-history.csv &middot; every mood the face recorded</p></div>
+    <span class="pill hot">proposed</span>
+    </div>
+    <p class="note" style="margin-top:14px">No achievement store exists in mayanqaty-rgb/SysPet today. Every badge above is a proposal, computed from the three sources named.</p>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+<section class="sheet"><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html" class="active">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Settings</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>connected to senses</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col" style="flex:1.35">
+      <div class="card" style="flex:none">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <div><p class="k">collector/data/thresholds.env</p><p class="t">Thresholds</p></div>
+          <span class="pill">read by senses, brain and face</span></div>
+        <div class="setting-row"><div>
+      <h4>CPU threshold</h4><p>cpu_threshold &middot; above this the pet is Tired</p></div>
+      <span class="select">50%</span></div><div class="setting-row"><div>
+      <h4>RAM threshold</h4><p>ram_threshold &middot; alerts.log warning</p></div>
+      <span class="select">80%</span></div><div class="setting-row"><div>
+      <h4>Disk threshold</h4><p>disk_threshold &middot; above this the pet is Hungry</p></div>
+      <span class="select">90%</span></div><div class="setting-row"><div>
+      <h4>Swap threshold</h4><p>swap_threshold &middot; alerts.log warning</p></div>
+      <span class="select">80%</span></div><div class="setting-row"><div>
+      <h4>Zombie threshold</h4><p>zombie_threshold &middot; above this the pet is Feverish</p></div>
+      <span class="select">3</span></div><div class="setting-row"><div>
+      <h4>Temperature threshold</h4><p>temperature_threshold &middot; skipped with no sensor</p></div>
+      <span class="select">80 &deg;C</span></div>
+      </div>
+      <div class="card" style="flex:1">
+        <p class="k">Hysteresis</p>
+        <p class="t">No flapping alerts</p>
+        <div class="setting-row"><div><h4>Readings before an alert</h4>
+          <p>hysteresis_samples &middot; a metric must stay over for this many rows</p></div>
+          <span class="select">3 readings</span></div>
+        <div class="setting-row"><div><h4>Margin to clear</h4>
+          <p>hysteresis_margin &middot; it must fall this far below before the alert clears</p></div>
+          <span class="select">5 points</span></div>
+        <div class="hair" style="margin:16px 0 12px"></div>
+        <p class="k">collector/data/alerts.log</p>
+        <p style="font-family:var(--mono);font-size:9px;color:var(--muted);margin:8px 0 0;line-height:1.9">{"timestamp":"00:02:15","metric":"DISK","value":"90.4","threshold":"90","status":"WARNING"}<br>{"timestamp":"23:41:02","metric":"DISK","value":"84.6","threshold":"90","status":"RECOVERY"}</p>
+        <p class="note" style="margin-top:auto">without this the alerts flapped on every small wobble</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:none">
+        <p class="k">Runtime</p>
+        <p class="t">How the parts run</p>
+        <div class="info-row"><span>Senses period</span><strong>5 seconds</strong></div>
+        <div class="info-row"><span>Brain loop</span><strong>10 seconds</strong></div>
+        <div class="info-row"><span>Guard loop</span><strong>10 seconds</strong></div>
+        <div class="info-row"><span>Page refresh</span><strong>5 seconds</strong></div>
+        <div class="info-row"><span>Data source</span><strong>Senses CSV</strong></div>
+        <div class="info-row"><span>Server</span><strong>php -S 127.0.0.1:8080</strong></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <p class="k">General</p>
+        <p class="t">About SysPet</p>
+        <div class="info-row"><span>Application</span><strong>SysPet</strong></div>
+        <div class="info-row"><span>Companion</span><strong>Youssef</strong></div>
+        <div class="info-row"><span>Built by</span><strong>Mayan Ismail &middot; Yassin Hazem</strong></div>
+        <div class="info-row"><span>Platform</span><strong>Ubuntu / Kali Linux</strong></div>
+        <div class="info-row"><span>Stack</span><strong>bash &middot; awk &middot; php-cli</strong></div>
+        <div class="info-row"><span>Data files</span><strong>senses.csv &middot; alerts.log</strong></div>
+        <div class="info-row"><span>State files</span><strong>status.json &middot; brain.txt &middot; guard.txt</strong></div>
+        <div class="row" style="margin-top:auto;align-items:center;gap:14px">
+          <img src="assets/fatosa-happy.webp" alt="Youssef"
+            style="height:86px;width:auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))">
+          <p class="mood-desc">No Docker, no database, no build step. Four small parts on the machine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div></section>
+</body></html>

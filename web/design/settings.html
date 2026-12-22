@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Settings</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html" class="active">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Settings</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>connected to senses</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:1;min-height:0">
+    <div class="col" style="flex:1.35">
+      <div class="card" style="flex:none">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <div><p class="k">collector/data/thresholds.env</p><p class="t">Thresholds</p></div>
+          <span class="pill">read by senses, brain and face</span></div>
+        <div class="setting-row"><div>
+      <h4>CPU threshold</h4><p>cpu_threshold &middot; above this the pet is Tired</p></div>
+      <span class="select" id="setCpu">50%</span></div><div class="setting-row"><div>
+      <h4>RAM threshold</h4><p>ram_threshold &middot; alerts.log warning</p></div>
+      <span class="select" id="setRam">80%</span></div><div class="setting-row"><div>
+      <h4>Disk threshold</h4><p>disk_threshold &middot; above this the pet is Hungry</p></div>
+      <span class="select" id="setDisk">90%</span></div><div class="setting-row"><div>
+      <h4>Swap threshold</h4><p>swap_threshold &middot; alerts.log warning</p></div>
+      <span class="select" id="setSwap">80%</span></div><div class="setting-row"><div>
+      <h4>Zombie threshold</h4><p>zombie_threshold &middot; above this the pet is Feverish</p></div>
+      <span class="select" id="setZombie">3</span></div><div class="setting-row"><div>
+      <h4>Temperature threshold</h4><p>temperature_threshold &middot; skipped with no sensor</p></div>
+      <span class="select" id="setTemp">80 &deg;C</span></div>
+      </div>
+      <div class="card" style="flex:1">
+        <p class="k">Hysteresis</p>
+        <p class="t">No flapping alerts</p>
+        <div class="setting-row"><div><h4>Readings before an alert</h4>
+          <p>hysteresis_samples &middot; a metric must stay over for this many rows</p></div>
+          <span class="select" id="setSamples">3 readings</span></div>
+        <div class="setting-row"><div><h4>Margin to clear</h4>
+          <p>hysteresis_margin &middot; it must fall this far below before the alert clears</p></div>
+          <span class="select" id="setMargin">5 points</span></div>
+        <div class="hair" style="margin:16px 0 12px"></div>
+        <p class="k">collector/data/alerts.log</p>
+        <p id="alertSample" style="font-family:var(--mono);font-size:9px;color:var(--muted);margin:8px 0 0;line-height:1.9;white-space:pre-line">{"timestamp":"00:02:15","metric":"DISK","value":"90.4","threshold":"90","status":"WARNING"}<br>{"timestamp":"23:41:02","metric":"DISK","value":"84.6","threshold":"90","status":"RECOVERY"}</p>
+        <p class="note" style="margin-top:auto">without this the alerts flapped on every small wobble</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:none">
+        <p class="k">Runtime</p>
+        <p class="t">How the parts run</p>
+        <div class="info-row"><span>Senses period</span><strong id="rtSenses">5 seconds</strong></div>
+        <div class="info-row"><span>Brain loop</span><strong id="rtBrain">10 seconds</strong></div>
+        <div class="info-row"><span>Guard loop</span><strong id="rtGuard">10 seconds</strong></div>
+        <div class="info-row"><span>Page refresh</span><strong id="rtPage">5 seconds</strong></div>
+        <div class="info-row"><span>Data source</span><strong>Senses CSV</strong></div>
+        <div class="info-row"><span>Server</span><strong>php -S 127.0.0.1:8080</strong></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <p class="k">General</p>
+        <p class="t">About SysPet</p>
+        <div class="info-row"><span>Application</span><strong>SysPet</strong></div>
+        <div class="info-row"><span>Companion</span><strong>Youssef</strong></div>
+        <div class="info-row"><span>Built by</span><strong>Mayan Ismail &middot; Yassin Hazem</strong></div>
+        <div class="info-row"><span>Platform</span><strong>Ubuntu / Kali Linux</strong></div>
+        <div class="info-row"><span>Stack</span><strong>bash &middot; awk &middot; php-cli</strong></div>
+        <div class="info-row"><span>Data files</span><strong>senses.csv &middot; alerts.log</strong></div>
+        <div class="info-row"><span>State files</span><strong id="stateFiles">status.json &middot; brain.txt &middot; guard.txt</strong></div>
+        <div class="row" style="margin-top:auto;align-items:center;gap:14px">
+          <img src="assets/fatosa-happy.webp" alt="Youssef"
+            style="height:86px;width:auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))">
+          <p class="mood-desc">No Docker, no database, no build step. Four small parts on the machine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for Settings, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function apply(d) {
+    var t = d.thresholds || {};
+    txt('setCpu', t.CPU_THRESHOLD !== undefined ? t.CPU_THRESHOLD + '%' : null);
+    txt('setRam', t.RAM_THRESHOLD !== undefined ? t.RAM_THRESHOLD + '%' : null);
+    txt('setDisk', t.DISK_THRESHOLD !== undefined ? t.DISK_THRESHOLD + '%' : null);
+    txt('setSwap', t.SWAP_THRESHOLD !== undefined ? t.SWAP_THRESHOLD + '%' : null);
+    txt('setZombie', t.ZOMBIE_THRESHOLD !== undefined ? String(t.ZOMBIE_THRESHOLD) : null);
+    txt('setTemp', t.TEMPERATURE_THRESHOLD !== undefined ? t.TEMPERATURE_THRESHOLD + ' \u00b0C' : null);
+    txt('setSamples', t.HYSTERESIS_SAMPLES !== undefined ? t.HYSTERESIS_SAMPLES + ' readings' : null);
+    txt('setMargin', t.HYSTERESIS_MARGIN !== undefined ? t.HYSTERESIS_MARGIN + ' points' : null);
+
+    var rt = d.runtime || {};
+    txt('rtSenses', rt.senses_seconds + ' seconds');
+    txt('rtBrain', rt.brain_seconds + ' seconds');
+    txt('rtGuard', rt.guard_seconds + ' seconds');
+    txt('rtPage', rt.page_seconds + ' seconds');
+
+    var sample = $('alertSample');
+    if (sample) {
+      if (!d.alerts_sample || d.alerts_sample.length === 0) {
+        sample.textContent = 'collector/data/alerts.log is empty or missing.';
+      } else {
+        sample.textContent = d.alerts_sample.map(function (entry) {
+          return JSON.stringify({ timestamp: entry.timestamp, metric: entry.metric, value: entry.value,
+                                  threshold: entry.threshold, status: entry.status });
+        }).join('\n');
+      }
+    }
+
+    var src = d.sources || {};
+    var parts = [];
+    ['status', 'brain', 'guard', 'mood_history', 'guard_log'].forEach(function (key) {
+      if (!src[key]) { return; }
+      parts.push(src[key].path + (src[key].found ? '' : ' (missing)'));
+    });
+    txt('stateFiles', parts.length ? parts.join(' \u00b7 ') : 'none written yet');
+    if (!d.env_found) {
+      banner('collector/data/thresholds.env is missing, so these are the defaults built into collector/senses.sh.');
+    } else {
+      clearBanner();
+    }
+  }
+
+  function tick() {
+    fetch('api.php?action=settings&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        apply(d);
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/settings.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

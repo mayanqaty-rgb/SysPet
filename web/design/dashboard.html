@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Dashboard</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html" class="active">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Dashboard</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot"></span>connected to senses</div><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:252px">
+    <div class="card pet-card" style="flex:1.62">
+      <div class="pet-glow" id="petGlow" style="--glow:rgba(224,178,90,.55)"></div>
+      <div class="pet-info">
+        <p class="k" id="moodSource">Current mood &middot; state/status.json</p>
+        <p class="mood-big" id="mood">Happy</p>
+        <p class="mood-desc" id="moodReason">Everything is below warning levels.</p>
+        <p class="pet-msg" id="petMsg">&ldquo;All four parts are talking. Nothing is over its limit.&rdquo;</p>
+        <p class="note" style="margin-top:12px">the pet&rsquo;s face follows your system&rsquo;s mood</p>
+      </div>
+      <div class="pet-stage"><img class="float" id="petFace" src="assets/fatosa-happy.webp" alt="Youssef, happy"></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="row" style="align-items:center;justify-content:space-between">
+          <div><p class="k" id="brainSource">The brain &middot; state/brain.txt</p><p class="t">Prediction</p></div>
+          <span class="pill ok" id="brainPill">happy</span></div>
+        <div class="row" style="align-items:baseline;gap:8px;margin-top:8px">
+          <div class="num sm"><span id="brainPred">41.6</span><span class="unit">%</span></div>
+          <p class="metric-caption">predicted CPU in 30 minutes</p></div>
+        <p class="metric-caption" id="brainReason" style="margin-top:8px">CPU is 34.2% now; on the trend of the last 60
+          readings it stays under the 50% limit.</p>
+        <p class="note" id="brainUpdated" style="margin-top:auto">updated 00:15:40 &middot; limit 50%</p>
+      </div>
+      <div class="card tight" style="flex:none">
+        <p class="k">System connection</p>
+        <div class="row" style="gap:14px;margin-top:7px;flex-wrap:wrap">
+          <span class="conn" id="connSenses"><span class="dot"></span>senses</span>
+          <span class="conn" id="connBrain"><span class="dot"></span>brain</span>
+          <span class="conn" id="connGuard"><span class="dot"></span>guard dog</span>
+          <span class="conn" id="connApi"><span class="dot"></span>website api</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="flex:none"><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">CPU Usage</span><span class="pill" id="cpuLimit">limit 50%</span></div>
+      <div class="num" style="font-size:27px"><span id="cpuVal">34.20</span><span class="unit">%</span></div>
+      <div class="track"><div class="fill" id="cpuFill" style="width:68%"></div></div>
+      <p class="metric-caption">Live processor usage</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">RAM Usage</span><span class="pill" id="ramLimit">limit 80%</span></div>
+      <div class="num" style="font-size:27px"><span id="ramVal">61.40</span><span class="unit">%</span></div>
+      <div class="track"><div class="fill" id="ramFill" style="width:77%"></div></div>
+      <p class="metric-caption">Live memory usage</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Disk Usage</span><span class="pill" id="diskLimit">limit 90%</span></div>
+      <div class="num" style="font-size:27px"><span id="diskVal">87.20</span><span class="unit">%</span></div>
+      <div class="track"><div class="fill" id="diskFill" style="width:97%"></div></div>
+      <p class="metric-caption">Root disk utilization</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Swap Usage</span><span class="pill" id="swapLimit">limit 80%</span></div>
+      <div class="num" style="font-size:27px"><span id="swapVal">12.40</span><span class="unit">%</span></div>
+      <div class="track"><div class="fill" id="swapFill" style="width:15%"></div></div>
+      <p class="metric-caption" id="swapCap">Swap of 2.0 GB</p>
+    </div><div class="card tight metric">
+      <div class="metric-top"><span class="metric-label">Zombies</span><span class="pill" id="zombieLimit">limit 3</span></div>
+      <div class="num" style="font-size:27px"><span id="zombieVal">0</span><span class="unit"></span></div>
+      <div class="track"><div class="fill" id="zombieFill" style="width:0%"></div></div>
+      <p class="metric-caption">Over 3 turns Feverish</p>
+    </div></div>
+
+  <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.5;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">collector/data/senses.csv</p><p class="t">Senses readings</p></div>
+        <span class="pill">one row every 5 seconds</span></div>
+      <table style="margin-top:8px" id="sensesTable">
+        <tr><th>time</th><th>cpu %</th><th>ram %</th><th>disk %</th><th>load 1m</th><th>zombies</th></tr>
+        <tr><td class='hi'>00:15:42</td><td>34.20</td><td>61.40</td><td>87.20</td><td>0.42</td><td>0</td></tr><tr><td class='hi'>00:15:37</td><td>31.80</td><td>61.30</td><td>87.20</td><td>0.38</td><td>0</td></tr><tr><td class='hi'>00:15:32</td><td>29.40</td><td>61.10</td><td>87.20</td><td>0.35</td><td>0</td></tr><tr><td class='hi'>00:15:27</td><td>36.10</td><td>61.50</td><td>87.10</td><td>0.44</td><td>0</td></tr><tr><td class='hi'>00:15:22</td><td>27.90</td><td>60.90</td><td>87.10</td><td>0.31</td><td>0</td></tr><tr><td class='hi'>00:15:17</td><td>33.50</td><td>61.20</td><td>87.10</td><td>0.40</td><td>0</td></tr><tr><td class='hi'>00:15:12</td><td>38.20</td><td>61.60</td><td>87.10</td><td>0.46</td><td>0</td></tr><tr><td class='hi'>00:15:07</td><td>35.70</td><td>61.40</td><td>87.10</td><td>0.43</td><td>0</td></tr><tr><td class='hi'>00:15:02</td><td>30.10</td><td>61.00</td><td>87.00</td><td>0.36</td><td>0</td></tr><tr><td class='hi'>00:14:57</td><td>28.60</td><td>60.80</td><td>87.00</td><td>0.33</td><td>0</td></tr><tr><td class='hi'>00:14:52</td><td>32.40</td><td>61.10</td><td>87.00</td><td>0.39</td><td>0</td></tr><tr><td class='hi'>00:14:47</td><td>29.80</td><td>60.70</td><td>87.00</td><td>0.34</td><td>0</td></tr><tr><td class='hi'>00:14:42</td><td>31.20</td><td>60.90</td><td>87.00</td><td>0.37</td><td>0</td></tr><tr><td class='hi'>00:14:37</td><td>27.40</td><td>60.60</td><td>87.00</td><td>0.32</td><td>0</td></tr><tr><td class='hi'>00:14:32</td><td>33.90</td><td>61.00</td><td>87.00</td><td>0.41</td><td>0</td></tr>
+      </table>
+      <p class="note" style="margin-top:auto">26 columns per row &middot; written by collector/senses.sh</p>
+    </div>
+    <div class="card" id="alertsCard" style="flex:1;display:flex;flex-direction:column">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><p class="k">collector/data/alerts.log</p><p class="t">Recent alerts</p></div>
+        <span class="pill">3 readings before an alert</span></div>
+      
+    <div class="alert-item"><span class="alert-dot" style="background:var(--hungry)"></span>
+      <div><p class="alert-title">DISK above its threshold</p>
+      <p class="alert-msg">87.20 over 90 &middot; recovery at 85</p></div>
+      <span class="alert-time">00:02</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--ok)"></span>
+      <div><p class="alert-title">DISK recovered</p>
+      <p class="alert-msg">84.60, five points under the limit</p></div>
+      <span class="alert-time">23:41</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--worried)"></span>
+      <div><p class="alert-title">CPU recovered</p>
+      <p class="alert-msg">44.10, back under 50</p></div>
+      <span class="alert-time">23:12</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--feverish)"></span>
+      <div><p class="alert-title">ZOMBIE_PROCESSES warning</p>
+      <p class="alert-msg">4 over the limit of 3</p></div>
+      <span class="alert-time">22:40</span></div>
+    <div class="alert-item"><span class="alert-dot" style="background:var(--ok)"></span>
+      <div><p class="alert-title">ZOMBIE_PROCESSES recovered</p>
+      <p class="alert-msg">1, below 3 minus the margin</p></div>
+      <span class="alert-time">22:38</span></div>
+      <p class="note" style="margin-top:auto">clears only 5 points below the threshold</p>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for the Dashboard, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  var MOOD_COLOR = { happy: '--happy', tired: '--tired', hungry: '--hungry', feverish: '--feverish',
+                     scared: '--scared', worried: '--worried', sleeping: '--sleeping' };
+  var MOOD_LINE = {
+    happy: 'All four parts are talking. Nothing is over its limit.',
+    tired: 'The processor is carrying a heavy load.',
+    hungry: 'The disk is filling up.',
+    feverish: 'Something is running hot, or zombies are piling up.',
+    scared: 'The Guard Dog saw a security event.',
+    worried: 'The brain sees a rise coming.',
+    sleeping: 'Nothing is moving. Let it sleep.'
+  };
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fixed(v, d) { var n = num(v); return n === null ? null : n.toFixed(d); }
+  function stamp(v) { return v ? Date.parse(String(v).replace(' ', 'T')) : NaN; }
+  function age(now, then) { var a = stamp(now), b = stamp(then); return (isNaN(a) || isNaN(b)) ? null : Math.max(0, (a - b) / 1000); }
+  function fill(id, v, limit) {
+    var e = $(id), n = num(v), l = num(limit);
+    if (e && n !== null && l) { e.style.width = Math.max(0, Math.min(100, n / l * 100)).toFixed(0) + '%'; }
+  }
+  function dot(id, seconds) {
+    var el = $(id); if (!el) { return; }
+    var d = el.querySelector('.dot'); if (!d) { return; }
+    var color = 'var(--ok)', glow = 'rgba(143,179,122,.55)';
+    if (seconds === null || seconds > 300) { color = 'var(--dim)'; glow = null; }
+    else if (seconds > 30) { color = 'var(--accent)'; glow = 'rgba(233,116,72,.5)'; }
+    d.style.background = color;
+    d.style.boxShadow = glow ? '0 0 8px ' + glow : 'none';
+    el.title = seconds === null ? 'file not written yet' : Math.round(seconds) + 's since the last write';
+  }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function blank(lim) {
+    lim = lim || {};
+    txt('cpuLimit', lim.CPU_THRESHOLD ? 'limit ' + lim.CPU_THRESHOLD + '%' : null);
+    txt('ramLimit', lim.RAM_THRESHOLD ? 'limit ' + lim.RAM_THRESHOLD + '%' : null);
+    txt('diskLimit', lim.DISK_THRESHOLD ? 'limit ' + lim.DISK_THRESHOLD + '%' : null);
+    txt('swapLimit', lim.SWAP_THRESHOLD ? 'limit ' + lim.SWAP_THRESHOLD + '%' : null);
+    txt('zombieLimit', lim.ZOMBIE_THRESHOLD !== undefined ? 'limit ' + lim.ZOMBIE_THRESHOLD : null);
+    ['cpuVal', 'ramVal', 'diskVal', 'swapVal', 'zombieVal'].forEach(function (id) { txt(id, '\u2014'); });
+    ['cpuFill', 'ramFill', 'diskFill', 'swapFill', 'zombieFill'].forEach(function (id) {
+      var el = $(id); if (el) { el.style.width = '0%'; }
+    });
+    txt('mood', 'no data');
+    txt('moodReason', 'state/status.json has not been written yet.');
+    var msg = $('petMsg'); if (msg) { msg.textContent = ''; }
+    txt('brainPred', '\u2014');
+    txt('brainReason', 'state/brain.txt has not been written yet.');
+    txt('brainUpdated', 'updated --:--:-- \u00b7 limit 50%');
+    txt('swapCap', 'swap total not recorded');
+    var pill = $('brainPill'); if (pill) { pill.textContent = 'no data'; pill.className = 'pill'; }
+    var table = $('sensesTable'); if (table) { while (table.rows.length > 1) { table.deleteRow(1); } }
+    ['connSenses', 'connBrain', 'connGuard'].forEach(function (id) { dot(id, null); });
+  }
+
+  function apply(d) {
+    var meta = d.meta || {}, lim = meta.limits || {}, files = meta.files || {};
+    var mood = d.current_mood || d.senses_mood || null;
+    var key = mood ? String(mood).toLowerCase() : '';
+    txt('mood', mood || 'no data');
+    txt('moodReason', d.mood_reason || 'state/status.json has not been written yet.');
+    var msg = $('petMsg');
+    if (msg) { msg.textContent = MOOD_LINE[key] ? '\u201C' + MOOD_LINE[key] + '\u201D' : ''; }
+    var face = $('petFace');
+    if (face && meta.mood_face) { face.src = meta.mood_face; face.alt = 'Youssef, ' + key; }
+    var glow = $('petGlow');
+    if (glow && MOOD_COLOR[key]) { glow.style.setProperty('--glow', 'var(' + MOOD_COLOR[key] + ')'); }
+
+    var status = d.brain_status || null;
+    var pill = $('brainPill');
+    if (pill) {
+      pill.textContent = status || 'no data';
+      pill.className = 'pill ' + (String(status).toLowerCase() === 'worried' ? 'hot' : (status ? 'ok' : ''));
+    }
+    txt('brainPred', fixed(d.brain_pred_cpu, 1) || '\u2014');
+    txt('brainReason', d.brain_reason || 'state/brain.txt has not been written yet.');
+    var brainAt = files.brain && files.brain.modified ? String(files.brain.modified).slice(11, 19) : null;
+    if (meta.brain_derived) {
+      txt('brainUpdated', 'derived from the csv \u00b7 limit ' + (lim.CPU_THRESHOLD || '?') + '%');
+    } else {
+      txt('brainUpdated', 'updated ' + (brainAt || '--:--:--') + ' \u00b7 limit ' + (lim.CPU_THRESHOLD || '?') + '%');
+    }
+    var src = meta.sources || {};
+    txt('moodSource', meta.mood_derived
+      ? 'Current mood \u00b7 derived from collector/data/senses.csv'
+      : 'Current mood \u00b7 ' + ((src.status && src.status.path) || 'state/status.json'));
+    txt('brainSource', meta.brain_derived
+      ? 'The brain \u00b7 derived from collector/data/senses.csv'
+      : 'The brain \u00b7 ' + ((src.brain && src.brain.path) || 'state/brain.txt'));
+
+    dot('connSenses', meta.senses_age_seconds === undefined ? null : meta.senses_age_seconds);
+    dot('connBrain', age(meta.server_time, files.brain && files.brain.modified));
+    dot('connGuard', age(meta.server_time, files.guard && files.guard.modified));
+    dot('connApi', 0);
+
+    var rows = [
+      ['cpu', d.cpu_usage_percent, lim.CPU_THRESHOLD, '%'],
+      ['ram', d.ram_used_percent, lim.RAM_THRESHOLD, '%'],
+      ['disk', d.disk_used_percent, lim.DISK_THRESHOLD, '%'],
+      ['swap', d.swap_used_percent, lim.SWAP_THRESHOLD, '%'],
+      ['zombie', d.zombie_processes, lim.ZOMBIE_THRESHOLD, '']
+    ];
+    rows.forEach(function (row) {
+      txt(row[0] + 'Val', fixed(row[1], row[3] === '%' ? 2 : 0) || (row[1] === null ? '\u2014' : null));
+      txt(row[0] + 'Limit', row[2] ? 'limit ' + row[2] + row[3] : null);
+      fill(row[0] + 'Fill', row[1], row[2]);
+    });
+    var swapTotal = num(d.swap_total_kb);
+    if (swapTotal !== null) { txt('swapCap', 'Swap of ' + (swapTotal / 1048576).toFixed(1) + ' GB'); }
+
+    var table = $('sensesTable');
+    if (table && meta.readings && meta.readings.length) {
+      while (table.rows.length > 1) { table.deleteRow(1); }
+      meta.readings.slice().reverse().forEach(function (r) {
+        var tr = table.insertRow(-1);
+        var cells = [
+          [r.t ? String(r.t).slice(11, 19) : '\u2014', 'hi'],
+          [fixed(r.cpu, 2)], [fixed(r.ram, 2)], [fixed(r.disk, 2)], [fixed(r.load1, 2)],
+          [r.zombies === null ? '\u2014' : String(r.zombies)]
+        ];
+        cells.forEach(function (cell) {
+          var td = tr.insertCell(-1);
+          td.textContent = cell[0] === null ? '\u2014' : cell[0];
+          if (cell[1]) { td.className = cell[1]; }
+        });
+      });
+    }
+  }
+
+  function renderAlerts(a) {
+    var card = $('alertsCard');
+    if (!card || !a || !a.entries) { return; }
+    var note = card.querySelector('.note');
+    Array.prototype.forEach.call(card.querySelectorAll('.alert-item'), function (el) { el.parentNode.removeChild(el); });
+    var entries = a.entries.slice(0, 5);
+    if (entries.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'alert-item';
+      var p = document.createElement('p');
+      p.className = 'alert-msg';
+      p.textContent = 'No alerts recorded in collector/data/alerts.log yet.';
+      empty.appendChild(p);
+      card.insertBefore(empty, note || null);
+      return;
+    }
+    entries.forEach(function (e) {
+      var item = document.createElement('div');
+      item.className = 'alert-item';
+      var d = document.createElement('span');
+      d.className = 'alert-dot';
+      d.style.background = e.color || 'var(--worried)';
+      var wrap = document.createElement('div');
+      var t = document.createElement('p');
+      t.className = 'alert-title';
+      t.textContent = e.title;
+      var m = document.createElement('p');
+      m.className = 'alert-msg';
+      m.textContent = e.message;
+      wrap.appendChild(t); wrap.appendChild(m);
+      var time = document.createElement('span');
+      time.className = 'alert-time';
+      time.textContent = e.clock || '';
+      item.appendChild(d); item.appendChild(wrap); item.appendChild(time);
+      card.insertBefore(item, note || null);
+    });
+  }
+
+  function tick() {
+    Promise.all([
+      fetch('api.php?action=live&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      fetch('api.php?action=alerts&count=12&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+    ]).then(function (res) {
+      var d = res[0], a = res[1];
+      if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+      if (d.success === false) { banner(d.message || 'No senses readings yet.'); blank(d.meta && d.meta.limits); }
+      else { clearBanner(); apply(d); }
+      renderAlerts(a);
+    }).catch(function () {
+      banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/dashboard.html).');
+    }).then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>

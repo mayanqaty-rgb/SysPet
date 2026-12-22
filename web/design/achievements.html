@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysPet · Achievements</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="screen">
+<aside class="sidebar">
+<div class="brand"><div class="brand-name">SysPet</div>
+<div class="brand-sub">Youssef &middot; system companion</div></div>
+<nav class="nav">
+<a href="dashboard.html">Dashboard</a>
+<a href="monitoring.html">Monitoring</a>
+<a href="mood-lab.html">Mood Lab</a>
+<a href="security.html">Guard Dog</a>
+<a href="brain-center.html">Brain</a>
+<a href="reports.html">Reports</a>
+<p class="section-label">Personal</p>
+<a href="achievements.html" class="active">Achievements</a>
+<a href="settings.html">Settings</a>
+</nav>
+<div class="sidebar-footer"><span class="dot"></span>senses &middot; 5s</div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <div><p class="topbar-label">System companion</p><h1>Achievements</h1></div>
+  <div class="topbar-right"><div class="mode-indicator"><span class="dot warm"></span>milestones</div><span class="pill hot">proposed</span><div class="profile-icon">&#9679;</div></div>
+</header>
+<div class="content">
+  <div class="row" style="flex:none;height:120px">
+    <div class="card" style="flex:1.6;display:flex;align-items:center;gap:22px">
+      <div class="num" style="font-size:38px"><span id="achCount">3</span><span class="unit" id="achTotal">/ 9</span></div>
+      <div style="flex:1">
+        <p class="k">Milestones</p>
+        <p class="t" style="margin-top:4px">Things the system has actually done.</p>
+        <div style="margin-top:12px"><div class="track"><div class="fill" id="achFill" style="width:33%"></div></div></div>
+        <p class="metric-caption" style="margin-top:10px">unlocked from the senses log, the guard baseline
+          and the mood history</p>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;align-items:center;gap:14px">
+      <img class="float" src="assets/fatosa-happy.webp" alt="Youssef"
+        style="height:96px;width:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))">
+      <div><p class="k">Youssef says</p>
+        <p class="mood-desc" id="achSays" style="margin-top:4px">Three so far. Keep the machine honest and the
+          rest follow.</p></div>
+    </div>
+  </div>
+  <div class="mood-grid badge-grid" style="flex:none;height:470px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)">
+    <div class="card badge" data-badge="first-reading" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>First reading</h4><p>senses.csv has its first row.</p></div><div class="card badge" data-badge="seven-faces" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>Seven faces</h4><p>All seven moods have been seen at least once.</p></div><div class="card badge" data-badge="baseline-saved" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9679;</span>
+        <span class="pill ok">unlocked</span></div>
+      <h4>Baseline saved</h4><p>guard.sh --baseline has been run.</p></div><div class="card badge locked" data-badge="clean-sweep" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Clean sweep</h4><p>All four checks clear for a whole day.</p></div><div class="card badge locked" data-badge="watcher" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Watcher</h4><p>The file check passes a hundred times.</p></div><div class="card badge locked" data-badge="called-it" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Called it</h4><p>The brain says worried and the CPU does pass the limit.</p></div><div class="card badge locked" data-badge="night-shift" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Night shift</h4><p>Sleeping for the full three minutes.</p></div><div class="card badge locked" data-badge="thousand-rows" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>Thousand rows</h4><p>A thousand readings in senses.csv.</p></div><div class="card badge locked" data-badge="syspet-expert" style="justify-content:center">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span class="ico">&#9675;</span>
+        <span class="pill">locked</span></div>
+      <h4>SysPet expert</h4><p>Every other badge unlocked.</p></div>
+  </div>
+  <div class="card tight" style="flex:none;height:158px;display:flex;flex-direction:column;gap:0">
+    <div style="flex:1;display:flex;gap:26px;align-items:center">
+    <div style="flex:1"><p class="k">Where a badge comes from</p>
+      <p class="metric-caption" style="margin-top:6px">senses.csv &middot; a row count, the moods it recorded</p></div>
+    <div style="flex:1"><p class="k">And from</p>
+      <p class="metric-caption" style="margin-top:6px">guard/hashes_baseline.txt &middot; the baseline being saved</p></div>
+    <div style="flex:1"><p class="k">And from</p>
+      <p class="metric-caption" id="moodSourceA" style="margin-top:6px">state/mood-history.csv &middot; every mood the face recorded</p></div>
+    <span class="pill hot">proposed</span>
+    </div>
+    <p class="note" style="margin-top:14px">No achievement store exists in mayanqaty-rgb/SysPet today. Every badge above is a proposal, computed from the three sources named.</p>
+  </div>
+</div>
+<footer class="footer"><span>senses 5s &middot; brain 10s &middot; guard 10s</span>
+  <span>SysPet &copy; 2026 &middot; Your System, Your Companion.</span></footer>
+</div>
+</div>
+
+<script>
+/* Live data for Achievements, from web/design/api.php. Every 5 seconds. */
+(function () {
+  var REFRESH = 5000;
+  var WORDS = ['none', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e && v !== null && v !== undefined && v !== '') { e.textContent = v; } }
+  function banner(message) {
+    var box = $('live-banner');
+    if (!box) {
+      var content = document.querySelector('.content');
+      if (!content) { return; }
+      box = document.createElement('div');
+      box.id = 'live-banner';
+      box.className = 'card tight';
+      content.insertBefore(box, content.firstChild);
+    }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.style.color = 'var(--accent)';
+    p.style.letterSpacing = '0';
+    p.style.textTransform = 'none';
+    p.textContent = message;
+    box.appendChild(p);
+  }
+  function clearBanner() { var b = $('live-banner'); if (b && b.parentNode) { b.parentNode.removeChild(b); } }
+
+  function apply(d) {
+    txt('achCount', String(d.count));
+    txt('achTotal', '/ ' + d.total);
+    var fill = $('achFill');
+    if (fill) { fill.style.width = Math.round(100 * d.count / d.total) + '%'; }
+    var src = d.sources || {};
+    txt('moodSourceA', (src.mood_history && src.mood_history.found)
+      ? src.mood_history.path + ' \u00b7 every mood the face recorded'
+      : 'collector/data/senses.csv \u00b7 the mood column, no history file on disk');
+    var word = WORDS[d.count] || String(d.count);
+    var says = word + ' so far. Keep the machine honest and the rest follow.';
+    if (d.count === d.total) { says = 'All nine. Nothing left to prove.'; }
+    else if (d.count === 0) { says = 'Nothing yet. Start the senses and the first badge lands.'; }
+    txt('achSays', says);
+
+    (d.badges || []).forEach(function (badge) {
+      var card = document.querySelector('[data-badge="' + badge.key + '"]');
+      if (!card) { return; }
+      if (badge.unlocked) { card.classList.remove('locked'); } else { card.classList.add('locked'); }
+      var pill = card.querySelector('.pill');
+      if (pill) {
+        pill.textContent = badge.unlocked ? 'unlocked' : 'locked';
+        pill.className = 'pill' + (badge.unlocked ? ' ok' : '');
+      }
+      var ico = card.querySelector('.ico');
+      if (ico) { ico.innerHTML = badge.unlocked ? '&#9679;' : '&#9675;'; }
+      card.title = badge.evidence || '';
+    });
+  }
+
+  function tick() {
+    fetch('api.php?action=achievements&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { banner((d && d.message) || 'api.php did not answer.'); return; }
+        clearBanner();
+        apply(d);
+        if (d.missing && d.missing.length === 9) {
+          banner('No project files found yet: senses.csv, mood-history.csv and the guard baseline are all missing, so every badge is locked.');
+        }
+      })
+      .catch(function () {
+        banner('No live data: api.php could not be reached. Open this page through the project server (bash start.sh, then http://127.0.0.1:8080/design/achievements.html).');
+      })
+      .then(function () { setTimeout(tick, REFRESH); });
+  }
+  tick();
+})();
+</script>
+</body></html>
