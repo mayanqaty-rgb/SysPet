@@ -106,6 +106,19 @@ $data['mood_history'] = array_reverse(
     array_slice($moodHistory, -10)
 );
 
+// Mood chain state, written by web/mood.sh from the Senses, Brain and Guard files.
+$statusFile = __DIR__ . '/../state/status.json';
+if (is_readable($statusFile)) {
+    $status = json_decode(file_get_contents($statusFile), true);
+    if (is_array($status)) {
+        $data['current_mood'] = $status['current_mood'] ?? null;
+        $data['mood_reason']  = $status['mood_reason'] ?? null;
+        $data['brain_status'] = $status['brain_status'] ?? null;
+        $data['brain_reason'] = $status['brain_reason'] ?? null;
+        $data['guard_status'] = $status['guard_status'] ?? null;
+    }
+}
+
 $data['success'] = true;
 
 echo json_encode($data, JSON_PRETTY_PRINT);
