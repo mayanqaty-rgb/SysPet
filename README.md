@@ -75,7 +75,7 @@ Scared on purpose, which is the easiest way to show the Guard Dog working.
 | Happy | nothing below is true | default |
 | Tired | CPU >= `CPU_THRESHOLD`, or load average >= `LOAD_THRESHOLD` | Senses numbers |
 | Hungry | disk used >= `DISK_THRESHOLD` | Senses numbers |
-| Feverish | temperature >= `TEMPERATURE_THRESHOLD`, or zombies >= `ZOMBIE_THRESHOLD`, or no sensor and 3 processes each at 10% CPU or more | Senses numbers |
+| Feverish | temperature >= `TEMPERATURE_THRESHOLD`, or zombies >= `ZOMBIE_THRESHOLD`, or no sensor and 3 processes each at 50% CPU or more | Senses numbers |
 | Scared | the Guard Dog found a security event | Guard Dog |
 | Worried | the Brain projects CPU over the limit within 30 minutes | Brain |
 | Sleeping | the last 18 readings are all under 15% CPU and span 3 minutes | Face |

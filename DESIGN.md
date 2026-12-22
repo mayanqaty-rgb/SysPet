@@ -89,7 +89,7 @@ to fall five points below it before the alert clears.
 | Happy | nothing else is true | default |
 | Tired | CPU >= 50%, or 1 minute load average >= 1.5 | Senses row |
 | Hungry | disk used >= 90% | Senses row |
-| Feverish | temperature >= 80 C, or zombies >= 3, or no sensor and 3 processes each at 10% CPU or more | Senses row |
+| Feverish | temperature >= 80 C, or zombies >= 3, or no sensor and 3 processes each at 50% CPU or more | Senses row |
 | Scared | the Guard Dog found a security event | `state/guard.txt` |
 | Worried | the Brain projects CPU over 50% within 30 minutes | `state/brain.txt` |
 | Sleeping | the last 18 readings are all under 15% CPU and span 3 minutes | CSV history |
