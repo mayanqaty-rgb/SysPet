@@ -80,7 +80,7 @@ elif awk -v z="$ZOMBIES" -v l="$ZOMBIE_LIMIT" 'BEGIN {exit !(z+0 >= l)}'; then
     REASON="There are ${ZOMBIES} zombie processes, over ${ZOMBIE_LIMIT}."
 elif awk -v h="$HIGHCPU" 'BEGIN {exit !(h+0 >= 3)}'; then
     MOOD="Feverish"
-    REASON="No temperature sensor on this VM, and ${HIGHCPU} processes are each using 10% CPU or more."
+    REASON="No temperature sensor on this VM, and ${HIGHCPU} processes are each using 50% CPU or more."
 elif awk -v d="$DISK" -v l="$DISK_LIMIT" 'BEGIN {exit !(d+0 >= l)}'; then
     MOOD="Hungry"
     REASON="Disk is ${DISK}% full, over the ${DISK_LIMIT}% limit."
